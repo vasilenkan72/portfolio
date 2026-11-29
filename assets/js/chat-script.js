@@ -143,8 +143,8 @@ const CHAT_ROI = {
         { v: 0.6, ru: 'Около 60%', en: 'About 60%' }, { v: 0.8, ru: 'Почти всё время', en: 'Almost all the time' } ] },
   ],
   result: {
-    ru: 'Сейчас рутина обходится вам примерно в {loss} BYN в месяц. ИИ-агент может взять на себя до 80% этой работы: это около {save} BYN экономии в месяц и {year} BYN в год. Внедрение ИИ-агента под процесс (от {cost} BYN) окупится примерно за {payback}.',
-    en: 'Routine currently costs you about {loss} BYN a month. An AI agent can take over up to 80% of it: roughly {save} BYN saved per month and {year} BYN per year. An AI agent for your process (from {cost} BYN) would pay off in about {payback}.',
+    ru: 'Сейчас рутина обходится вам примерно в {loss} BYN в месяц. ИИ-агент может взять на себя до 80% этой работы: это около {save} BYN экономии в месяц и {year} BYN в год. Внедрение ИИ-агента под процесс ({cost} BYN) окупится примерно за {payback}.',
+    en: 'Routine currently costs you about {loss} BYN a month. An AI agent can take over up to 80% of it: roughly {save} BYN saved per month and {year} BYN per year. An AI agent for your process ({cost} BYN) would pay off in about {payback}.',
   },
   note: {
     ru: 'Это ориентир по средним значениям, а не обещание. Точную оценку Наталья даст после разбора ваших процессов.',
@@ -155,15 +155,15 @@ const CHAT_ROI = {
 
 /* Квиз «Рассчитать стоимость»: цены берутся из PRICES (data.js) */
 const CHAT_PRICE = {
-  intro:   { ru: 'Подберём ориентир по стоимости. Что нужно сделать?', en: 'Let’s find a price guide. What do you need?' },
+  intro:   { ru: 'Посчитаем стоимость. Что нужно сделать?', en: 'Let’s calculate the price. What do you need?' },
   variant: { ru: 'Какой вариант ближе к вашей задаче?', en: 'Which option is closest to your task?' },
   support: { ru: 'Нужна ли поддержка после запуска: правки, обновления, контроль работы?', en: 'Do you need support after launch: edits, updates, keeping it running?' },
   yes:     { ru: 'Да, нужна', en: 'Yes' },
   no:      { ru: 'Нет, только запуск', en: 'No, launch only' },
-  result:  { ru: 'Ориентир: «{name}» от {price} BYN, срок {term}.', en: 'Guide: “{name}” from {price} BYN, timeline {term}.' },
-  withSupport: { ru: ' Плюс поддержка от {price} BYN в месяц.', en: ' Plus support from {price} BYN per month.' },
-  note:    { ru: 'Точную стоимость Наталья назовёт после короткого брифа: она зависит от объёма и интеграций.', en: 'Natallia will give the exact price after a short brief: it depends on scope and integrations.' },
-  guide:   { ru: 'Ориентир по цене:', en: 'Price guide:' },
+  result:  { ru: 'Стоимость: «{name}» – {price} BYN, срок {term}.', en: 'Price: “{name}” – {price} BYN, timeline {term}.' },
+  withSupport: { ru: ' Плюс поддержка {price} BYN в месяц.', en: ' Plus support {price} BYN per month.' },
+  note:    { ru: 'Цена фиксированная за указанный состав работ. Если задача окажется больше, Наталья заранее предложит подходящий пакет.', en: 'The price is fixed for the listed scope. If the task turns out bigger, Natallia will suggest a fitting package in advance.' },
+  guide:   { ru: 'Цены:', en: 'Prices:' },
   roiLink: { ru: 'Посчитать выгоду ИИ-агента', en: 'Estimate AI agent benefit' },
   supportTopics: ['site', 'agent', 'automation', 'webapp'],
 };

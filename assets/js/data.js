@@ -246,7 +246,8 @@ const REVIEWS = [
     link: 'cases/bioil-competitors.html',
   },];
 
-/* ПРАЙС (утверждён Натальей 16.10.2026, расширен 22.10.2026, цены «от», BYN).
+/* ПРАЙС (утверждён Натальей 16.10.2026, расширен 22.10.2026; 29.11.2026 – ТВЁРДЫЕ цены без «от»,
+   требование банков для эквайринга; сверено с рынком РБ и ориентирами Ледовских). BYN.
    Один источник для блока «Услуги и цены», ответов ассистента и квиза «Рассчитать стоимость».
    topic = id темы ассистента из chat-script.js. */
 const PRICE_GROUPS = [
@@ -264,10 +265,10 @@ const PRICES = [
     name: { ru: 'Экспресс-аудит сайта', en: 'Express website audit' }, term: { ru: '2–3 дня', en: '2–3 days' } },
   { topic: 'analysis', price: 600,
     name: { ru: 'Аудит + анализ конкурентов (JTBD)', en: 'Audit + competitor analysis (JTBD)' }, term: { ru: '5 дней', en: '5 days' } },
-  { topic: 'presentation', price: 400,
+  { topic: 'presentation', price: 450,
     name: { ru: 'Презентация до 15 слайдов', en: 'Presentation up to 15 slides' }, term: { ru: '2–3 дня', en: '2–3 days' } },
   { topic: 'presentation', price: 800,
-    name: { ru: 'Стратегическая презентация с исследованием', en: 'Strategy deck with research' }, term: { ru: 'от 3 дней', en: 'from 3 days' } },
+    name: { ru: 'Стратегическая презентация с исследованием', en: 'Strategy deck with research' }, term: { ru: '3–5 дней', en: '3–5 days' } },
   { topic: 'site', price: 800,
     name: { ru: 'Лендинг с текстами и формой', en: 'Landing page with copy and form' }, term: { ru: '7–10 дней', en: '7–10 days' } },
   { topic: 'site', price: 150,
@@ -275,7 +276,7 @@ const PRICES = [
   /* Первая ступень для компаний с сайтом, решение Натальи 28.11.2026 */
   { topic: 'site', price: 250,
     name: { ru: 'Доработка сайта по аудиту: мессенджеры, форма заявки, согласие на данные, правки по топ-3', en: 'Site fixes from an audit: messengers, lead form, data consent, top-3 fixes' }, term: { ru: '2–4 дня', en: '2–4 days' } },
-  { topic: 'site', price: 500,
+  { topic: 'site', price: 550,
     name: { ru: 'Квиз или калькулятор для сайта', en: 'Quiz or calculator for your site' }, term: { ru: '3–5 дней', en: '3–5 days' } },
   /* Готовые решения на шаблоне ниши (психологи, мастера, усадьбы); цены пересмотрены 31.10.2026; демо в demo/ */
   { topic: 'ready', price: 650,
@@ -288,7 +289,7 @@ const PRICES = [
     name: { ru: 'Лид-магнит: тест для клиентов под вашу нишу, кнопка в ваш Telegram', en: 'Lead magnet: a client quiz for your niche, button to your Telegram' }, term: { ru: '2 дня, на готовом движке', en: '2 days, ready engine' } },
   { topic: 'ready', price: 300,
     name: { ru: 'Лид-магнит: калькулятор цены под вашу нишу, кнопка в ваш Telegram', en: 'Lead magnet: a price calculator for your niche, button to your Telegram' }, term: { ru: '3 дня, на готовом движке', en: '3 days, ready engine' } },
-  { topic: 'ready', price: 60,
+  { topic: 'ready', price: 100,
     name: { ru: 'Поддержка готового решения', en: 'Ready-made solution support' }, term: { ru: 'в месяц', en: 'per month' } },
   { topic: 'agent', price: 700,
     name: { ru: 'Telegram-бот для заявок / FAQ', en: 'Telegram bot for leads / FAQ' }, term: { ru: '5–7 дней', en: '5–7 days' } },
@@ -296,23 +297,23 @@ const PRICES = [
     name: { ru: 'Бот для записи на услуги', en: 'Booking bot for services' }, term: { ru: '7–10 дней', en: '7–10 days' } },
   { topic: 'agent', price: 1200,
     name: { ru: 'ИИ-ассистент с базой знаний', en: 'AI assistant with knowledge base' }, term: { ru: '2 недели', en: '2 weeks' } },
-  { topic: 'agent', price: 1500,
+  { topic: 'agent', price: 1100,
     name: { ru: 'СММ-агент: посты в вашем стиле', en: 'SMM agent: posts in your voice' }, term: { ru: '2 недели', en: '2 weeks' } },
   { topic: 'agent', price: 2000,
-    name: { ru: 'ИИ-агент под процесс, с интеграциями', en: 'AI agent for a process, with integrations' }, term: { ru: 'от 3 недель', en: 'from 3 weeks' } },
+    name: { ru: 'ИИ-агент под процесс, с интеграциями', en: 'AI agent for a process, with integrations' }, term: { ru: '3–4 недели', en: '3–4 weeks' } },
   { topic: 'automation', price: 700,
     name: { ru: 'Заявки с сайта в таблицу или CRM + уведомление в Telegram', en: 'Site leads to a sheet or CRM + Telegram alert' }, term: { ru: '5–7 дней', en: '5–7 days' } },
   { topic: 'automation', price: 900,
     name: { ru: 'Автоматические отчёты по продажам и рекламе', en: 'Automated sales and ads reports' }, term: { ru: '1–2 недели', en: '1–2 weeks' } },
   { topic: 'automation', price: 1200,
     name: { ru: 'Связка CRM + рассылка + уведомления', en: 'CRM + mailing + notifications workflow' }, term: { ru: '2 недели', en: '2 weeks' } },
-  { topic: 'webapp', price: 2500,
-    name: { ru: 'Telegram Mini App: запись, каталог, бронирование', en: 'Telegram Mini App: booking, catalogue, reservations' }, term: { ru: 'от 3 недель', en: 'from 3 weeks' } },
-  { topic: 'webapp', price: 3500,
-    name: { ru: 'Приложение с подпиской и оплатой', en: 'App with subscriptions and payments' }, term: { ru: 'от 4 недель', en: 'from 4 weeks' } },
+  { topic: 'webapp', price: 1500,
+    name: { ru: 'Telegram Mini App: запись, каталог, бронирование', en: 'Telegram Mini App: booking, catalogue, reservations' }, term: { ru: '3–4 недели', en: '3–4 weeks' } },
+  { topic: 'webapp', price: 1800,
+    name: { ru: 'Приложение с подпиской и оплатой', en: 'App with subscriptions and payments' }, term: { ru: '4–5 недель', en: '4–5 weeks' } },
 ];
 
-const PRICE_SUPPORT = { price: 100,
+const PRICE_SUPPORT = { price: 150,
   name: { ru: 'Поддержка ИИ-решений', en: 'AI solution support' }, unit: { ru: 'в месяц', en: 'per month' } };
 
 /* Частые вопросы. {price:Название} подставляет цену из PRICES, чтобы FAQ не расходился с прайсом. */
@@ -327,8 +328,8 @@ const FAQ = [
   {
     q: { ru: 'Сколько это стоит?', en: 'How much does it cost?' },
     a: {
-      ru: 'Ориентиры такие: экспресс-аудит сайта {price:Экспресс-аудит сайта}, лендинг {price:Лендинг с текстами и формой}, Telegram-бот {price:Telegram-бот для заявок / FAQ}, ИИ-агент {price:ИИ-агент под процесс, с интеграциями}. Точную сумму называю после короткого брифа. Ориентир под вашу задачу можно посчитать прямо здесь.',
-      en: 'Guide prices: express website audit {price:Экспресс-аудит сайта}, landing page {price:Лендинг с текстами и формой}, Telegram bot {price:Telegram-бот для заявок / FAQ}, AI agent {price:ИИ-агент под процесс, с интеграциями}. I give an exact quote after a short brief. You can estimate your task right here.',
+      ru: 'Цены фиксированные: экспресс-аудит сайта {price:Экспресс-аудит сайта}, лендинг {price:Лендинг с текстами и формой}, Telegram-бот {price:Telegram-бот для заявок / FAQ}, ИИ-агент {price:ИИ-агент под процесс, с интеграциями}. Цена указана за весь состав работ из прайса, без доплат. Если задача больше, заранее предложу подходящий пакет. Стоимость под вашу задачу можно посчитать прямо здесь.',
+      en: 'Fixed prices: express website audit {price:Экспресс-аудит сайта}, landing page {price:Лендинг с текстами и формой}, Telegram bot {price:Telegram-бот для заявок / FAQ}, AI agent {price:ИИ-агент под процесс, с интеграциями}. The price covers the full scope listed, with no extras. If your task is bigger, I will suggest a fitting package in advance. You can calculate your task right here.',
     },
     action: { mode: 'price', ru: 'Рассчитать стоимость', en: 'Get a price estimate' },
   },

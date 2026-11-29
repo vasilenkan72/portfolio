@@ -92,11 +92,10 @@
   /* ── prices from data.js ── */
   const P = CHAT_PRICE;
   const money = n => new Intl.NumberFormat('ru-RU').format(n);
-  const from = () => (lang === 'ru' ? 'от' : 'from');
   async function priceGuide(topicId) {
     const rows = PRICES.filter(r => r.topic === topicId);
     if (!rows.length) return;
-    const lines = rows.map(r => `– ${r.name[lang]}: ${from()} ${money(r.price)} BYN, ${r.term[lang]}`).join('\n');
+    const lines = rows.map(r => `– ${r.name[lang]}: ${money(r.price)} BYN, ${r.term[lang]}`).join('\n');
     const roiLink = topicId === 'agent'
       ? `<div class="chat__links"><button type="button" class="link-arrow chat__inline" data-chat-open="roi">${esc(P.roiLink[lang])} <span class="arrow">→</span></button></div>`
       : '';
@@ -216,7 +215,7 @@
     const rows = PRICES.filter(r => r.topic === quiz.group.topic);
     if (rows.length === 1) return pickRow(0, true);
     await bot(P.variant[lang]);
-    choices(rows.map(r => `${r.name[lang]} · ${from()} ${money(r.price)}`), 'prow');
+    choices(rows.map(r => `${r.name[lang]} · ${money(r.price)} BYN`), 'prow');
   }
   async function pickRow(i, silent) {
     quiz.row = PRICES.filter(r => r.topic === quiz.group.topic)[i];
@@ -236,7 +235,7 @@
     await bot(text);
     await bot(P.note[lang]);
     topic = { id: 'price', icon: '💰', label: { ru: `Расчёт стоимости: ${r.name.ru}`, en: `Price estimate: ${r.name.en}` }, answer: null, cases: [] };
-    roi.summary = `${r.name.ru}: от ${r.price} BYN, ${r.term.ru}${support ? `; поддержка от ${PRICE_SUPPORT.price} BYN/мес` : ''}`;
+    roi.summary = `${r.name.ru}: ${r.price} BYN, ${r.term.ru}${support ? `; поддержка ${PRICE_SUPPORT.price} BYN/мес` : ''}`;
     await bot(T('askContact'));
     showForm(false);
   }

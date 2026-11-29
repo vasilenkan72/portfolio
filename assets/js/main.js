@@ -234,20 +234,19 @@ function renderServices() {
   const grid = $('#servicesGrid');
   if (!grid || typeof PRICES === 'undefined') return;
   const fmt  = n => new Intl.NumberFormat('ru-RU').format(n);
-  const from = lang === 'ru' ? 'от' : 'from';
   grid.innerHTML = PRICE_GROUPS.map(g => `
     <article class="scard reveal-up">
       <h3 class="scard__name">${esc(g.title[lang])}</h3>
       <ul class="price-list">${PRICES.filter(p => p.topic === g.topic).map(p => `
         <li class="price-row">
           <span class="price-row__name">${esc(p.name[lang])}<small>${esc(p.term[lang])}</small></span>
-          <span class="price-row__price"><small>${from}</small> ${fmt(p.price)} <small>BYN</small></span>
+          <span class="price-row__price">${fmt(p.price)} <small>BYN</small></span>
         </li>`).join('')}
       </ul>
     </article>`).join('') + `
     <article class="scard scard--wide reveal-up">
       <h3 class="scard__name">${esc(PRICE_SUPPORT.name[lang])}</h3>
-      <p class="scard__price"><small>${from}</small> ${fmt(PRICE_SUPPORT.price)} <small>BYN ${esc(PRICE_SUPPORT.unit[lang])}</small></p>
+      <p class="scard__price">${fmt(PRICE_SUPPORT.price)} <small>BYN ${esc(PRICE_SUPPORT.unit[lang])}</small></p>
       <p class="scard__desc">${lang === 'ru'
         ? 'Сопровождение после запуска: правки, обновления и контроль, что бот или агент работает. Нейросеть подключается на ваш аккаунт и оплачивается по её тарифу, для небольших ботов часто бесплатно.'
         : 'Post-launch support: edits, updates and making sure your bot or agent keeps running. The AI model is connected to your own account and billed at its rates, often free for small bots.'}</p>
@@ -264,7 +263,7 @@ function renderFaq() {
   const fmt = n => new Intl.NumberFormat('ru-RU').format(n);
   const price = name => {
     const row = PRICES.find(p => p.name.ru === name);
-    return row ? `${lang === 'ru' ? 'от' : 'from'} ${fmt(row.price)} BYN` : '';
+    return row ? `${fmt(row.price)} BYN` : '';
   };
   list.innerHTML = FAQ.map((f, i) => `
     <details class="faq__item reveal-up"${i === 0 ? ' open' : ''}>
