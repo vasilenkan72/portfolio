@@ -261,8 +261,8 @@ const PRICE_GROUPS = [
 ];
 
 const PRICES = [
-  { topic: 'analysis', price: 250,
-    name: { ru: 'Экспресс-аудит сайта', en: 'Express website audit' }, term: { ru: '2–3 дня', en: '2–3 days' } },
+  { topic: 'analysis', price: 120,
+    name: { ru: 'Полный разбор сайта: 10–15 пунктов со скриншотами, план правок и блок «чем вас обходят соседи»; сумма засчитывается в доработку, если заказать её в течение 14 дней', en: 'Full website review: 10–15 points with screenshots, a fix plan and a "how competitors beat you" section; credited toward fixes ordered within 14 days' }, term: { ru: '2–3 дня', en: '2–3 days' } },
   { topic: 'analysis', price: 600,
     name: { ru: 'Аудит + анализ конкурентов (JTBD)', en: 'Audit + competitor analysis (JTBD)' }, term: { ru: '5 дней', en: '5 days' } },
   { topic: 'presentation', price: 450,
@@ -276,6 +276,8 @@ const PRICES = [
   /* Первая ступень для компаний с сайтом, решение Натальи 28.11.2026 */
   { topic: 'site', price: 250,
     name: { ru: 'Доработка сайта по аудиту: мессенджеры, форма заявки, согласие на данные, правки по топ-3', en: 'Site fixes from an audit: messengers, lead form, data consent, top-3 fixes' }, term: { ru: '2–4 дня', en: '2–4 days' } },
+  { topic: 'site', price: 150,
+    name: { ru: 'Техническая чистка: Яндекс.Вебмастер, Google Search Console, sitemap, ошибки 404, вид в поиске', en: 'Technical cleanup: Yandex Webmaster, Google Search Console, sitemap, 404 errors, search snippet' }, term: { ru: '1–2 дня', en: '1–2 days' } },
   { topic: 'site', price: 550,
     name: { ru: 'Квиз или калькулятор для сайта', en: 'Quiz or calculator for your site' }, term: { ru: '3–5 дней', en: '3–5 days' } },
   /* Готовые решения на шаблоне ниши (психологи, мастера, усадьбы); цены пересмотрены 31.10.2026; демо в demo/ */
@@ -328,8 +330,8 @@ const FAQ = [
   {
     q: { ru: 'Сколько это стоит?', en: 'How much does it cost?' },
     a: {
-      ru: 'Цены фиксированные: экспресс-аудит сайта {price:Экспресс-аудит сайта}, лендинг {price:Лендинг с текстами и формой}, Telegram-бот {price:Telegram-бот для заявок / FAQ}, ИИ-агент {price:ИИ-агент под процесс, с интеграциями}. Цена указана за весь состав работ из прайса, без доплат. Если задача больше, заранее предложу подходящий пакет. Стоимость под вашу задачу можно посчитать прямо здесь.',
-      en: 'Fixed prices: express website audit {price:Экспресс-аудит сайта}, landing page {price:Лендинг с текстами и формой}, Telegram bot {price:Telegram-бот для заявок / FAQ}, AI agent {price:ИИ-агент под процесс, с интеграциями}. The price covers the full scope listed, with no extras. If your task is bigger, I will suggest a fitting package in advance. You can calculate your task right here.',
+      ru: 'Цены фиксированные: полный разбор сайта {price:Полный разбор сайта: 10–15 пунктов со скриншотами, план правок и блок «чем вас обходят соседи»; сумма засчитывается в доработку, если заказать её в течение 14 дней}, лендинг {price:Лендинг с текстами и формой}, Telegram-бот {price:Telegram-бот для заявок / FAQ}, ИИ-агент {price:ИИ-агент под процесс, с интеграциями}. Цена указана за весь состав работ из прайса, без доплат. Если задача больше, заранее предложу подходящий пакет. Стоимость под вашу задачу можно посчитать прямо здесь.',
+      en: 'Fixed prices: full website review {price:Полный разбор сайта: 10–15 пунктов со скриншотами, план правок и блок «чем вас обходят соседи»; сумма засчитывается в доработку, если заказать её в течение 14 дней}, landing page {price:Лендинг с текстами и формой}, Telegram bot {price:Telegram-бот для заявок / FAQ}, AI agent {price:ИИ-агент под процесс, с интеграциями}. The price covers the full scope listed, with no extras. If your task is bigger, I will suggest a fitting package in advance. You can calculate your task right here.',
     },
     action: { mode: 'price', ru: 'Рассчитать стоимость', en: 'Get a price estimate' },
   },
