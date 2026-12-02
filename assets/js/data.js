@@ -311,7 +311,7 @@ const PRICES = [
     name: { ru: 'Связка CRM + рассылка + уведомления', en: 'CRM + mailing + notifications workflow' }, term: { ru: '2 недели', en: '2 weeks' } },
   { topic: 'webapp', price: 2350,
     name: { ru: 'Telegram Mini App: запись, каталог, бронирование', en: 'Telegram Mini App: booking, catalogue, reservations' }, term: { ru: '3–4 недели', en: '3–4 weeks' } },
-  { topic: 'webapp', price: 1800,
+  { topic: 'webapp', price: 2800,
     name: { ru: 'Приложение с подпиской и оплатой', en: 'App with subscriptions and payments' }, term: { ru: '4–5 недель', en: '4–5 weeks' } },
 ];
 
