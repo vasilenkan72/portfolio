@@ -1,0 +1,38 @@
+/* Design tokens – variant «Лайм» (spec 8). */
+:root {
+  --bg: #ECEEEC;
+  --surface: #FFFFFF;
+  --line: #D5D9D5;
+  --line-strong: #9AA09A;
+  --text: #1C1E1F;
+  --muted: #62686A;
+  --head: #1C1E1F;
+  --on-head: #F4F6F2;
+  --accent: #C6F432;
+  --accent-hover: #B4E21F;
+  --on-accent: #1C1E1F;
+  --in: #5C8A12;
+  --out: #3A3F43;
+  --warn: #E0603F;
+  --font: Inter, "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  --radius: 10px;
+  --radius-sm: 6px;
+  --gap: 12px;
+  --sidebar-w: 232px;
+  --top-h: 56px;
+}
+
+/* Night theme: auto 20:00–07:00 or chosen manually (spec 8). */
+:root[data-theme="dark"] {
+  --bg: #121416;
+  --surface: #1C1F21;
+  --line: #2E3336;
+  --line-strong: #4A5155;
+  --text: #EEF1EC;
+  --muted: #9AA29E;
+  --head: #0B0C0D;
+  --in: #A8D83A;
+  --out: #8E979C;
+  --warn: #FF7A59;
+  color-scheme: dark;
+}
