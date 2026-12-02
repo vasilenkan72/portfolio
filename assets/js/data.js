@@ -104,8 +104,8 @@ const PROJECTS = [
     category: 'web',
     title: { ru: 'Визитка психолога + бот записи (демо)', en: 'Psychologist card + booking bot (demo)' },
     description: {
-      ru: 'Готовое решение для психологов: визитка с подходом и ценами, бот записи с деликатной анкетой и напоминаниями. Заявки падают в Telegram и таблицу. Специалист вымышленный, бота можно попробовать.',
-      en: 'A ready-made solution for psychologists: a card with approach and prices, a booking bot with a gentle intake and reminders. Leads go to Telegram and a sheet. The specialist is fictional, the bot is live.',
+      ru: 'Готовое решение для психологов: визитка с подходом и ценами, бот записи с деликатной анкетой и напоминаниями. Заявки падают в Telegram и таблицу. Это демо-пример: бота можно попробовать.',
+      en: 'A ready-made solution for psychologists: a card with approach and prices, a booking bot with a gentle intake and reminders. Leads go to Telegram and a sheet. This is a demo: the bot is live.',
     },
     tech: ['HTML/CSS', 'JavaScript', 'Бот записи', 'GitHub Pages'],
     link: 'demo/psiholog/',
@@ -116,8 +116,8 @@ const PROJECTS = [
     category: 'web',
     title: { ru: 'Визитка мастерской мебели + бот-калькулятор (демо)', en: 'Furniture workshop card + price bot (demo)' },
     description: {
-      ru: 'Готовое решение для мастеров перетяжки и мебели на заказ: примерка ткани на диван в интерьере, работы, бот считает цену по виду мебели и ткани, принимает фото и записывает на замер. Мастерская вымышленная, бота можно попробовать.',
-      en: 'A ready-made solution for upholstery and custom furniture makers: fabric try-on on a sofa in a room, work gallery, a bot that estimates price by item and fabric, takes photos and books a visit. The workshop is fictional, the bot is live.',
+      ru: 'Готовое решение для мастеров перетяжки и мебели на заказ: примерка ткани на диван в интерьере, работы, бот считает цену по виду мебели и ткани, принимает фото и записывает на замер. Это демо-пример: бота можно попробовать.',
+      en: 'A ready-made solution for upholstery and custom furniture makers: fabric try-on on a sofa in a room, work gallery, a bot that estimates price by item and fabric, takes photos and books a visit. This is a demo: the bot is live.',
     },
     tech: ['HTML/CSS', 'JavaScript', 'Калькулятор', 'GitHub Pages'],
     link: 'demo/mebel/',
@@ -128,8 +128,8 @@ const PROJECTS = [
     category: 'web',
     title: { ru: 'Страница мастера красоты + онлайн-запись (демо)', en: 'Beauty master page + online booking (demo)' },
     description: {
-      ru: 'Готовое решение для маникюра, бровей, косметологов и массажистов: услуги с ценами, свободные окна на неделю, запись без звонков, код акции со Сливок и напоминание накануне. Записи падают мастеру в Telegram. Студия вымышленная, запись и бота можно попробовать.',
-      en: 'A ready-made solution for nail, brow, skincare and massage masters: services with prices, free slots for the week, booking without calls, a promo code from deal sites and a reminder the day before. Bookings go to the master in Telegram. The studio is fictional, booking and the bot are live.',
+      ru: 'Готовое решение для маникюра, бровей, косметологов и массажистов: услуги с ценами, свободные окна на неделю, запись без звонков, код акции со Сливок и напоминание накануне. Записи падают мастеру в Telegram. Это демо-пример: запись и бота можно попробовать.',
+      en: 'A ready-made solution for nail, brow, skincare and massage masters: services with prices, free slots for the week, booking without calls, a promo code from deal sites and a reminder the day before. Bookings go to the master in Telegram. This is a demo: booking and the bot are live.',
     },
     tech: ['HTML/CSS', 'JavaScript', 'Онлайн-запись', 'GitHub Pages'],
     link: 'demo/krasota/',
@@ -140,8 +140,8 @@ const PROJECTS = [
     category: 'web',
     title: { ru: 'Сайт агроусадьбы с онлайн-бронью (демо)', en: 'Country stay website with online booking (demo)' },
     description: {
-      ru: 'Шаблон для усадеб, гостевых домов и прокатов: гость выбирает даты и сразу видит свободные домики и цену с выходными, сезоном, скидкой и допуслугами. Бронь за 2 минуты, календарь хозяина, русский и английский. Усадьба вымышленная, расчёт и бронь можно попробовать.',
-      en: 'A template for country stays, guest houses and rentals: guests pick dates and instantly see free cabins and the price with weekends, season, discounts and extras. Booking in 2 minutes, an owner calendar, Russian and English. The farmstead is fictional, pricing and booking are live.',
+      ru: 'Шаблон для усадеб, гостевых домов и прокатов: гость выбирает даты и сразу видит свободные домики и цену с выходными, сезоном, скидкой и допуслугами. Бронь за 2 минуты, календарь хозяина, русский и английский. Это демо-пример: расчёт и бронь можно попробовать.',
+      en: 'A template for country stays, guest houses and rentals: guests pick dates and instantly see free cabins and the price with weekends, season, discounts and extras. Booking in 2 minutes, an owner calendar, Russian and English. This is a demo: pricing and booking are live.',
     },
     tech: ['HTML/CSS', 'JavaScript', 'Калькулятор', 'i18n'],
     link: 'demo/bronirovanie/',
