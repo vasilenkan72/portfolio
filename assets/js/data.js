@@ -174,6 +174,31 @@ const PROJECTS = [
     image: 'assets/img/cases/proverka-cover-sm.webp?v=2',
   },
   {
+    id: 17,
+    category: 'web',
+    type: 'leadmagnet',
+    title: { ru: 'Квиз «ИИ-сканер бизнеса»', en: '“AI business scanner” quiz' },
+    description: {
+      ru: '6 вопросов за 2 минуты: какой нейросотрудник нужен вашему делу первым – бот-администратор, контент-агент, ИИ-аналитик или ИИ-секретарь, и что он возьмёт на себя. Результат и стоимость запуска выдаёт ИИ-ассистент в Telegram, он уже знает ответы квиза.',
+      en: '6 questions in 2 minutes: which AI employee your business needs first – an admin bot, a content agent, an AI analyst or an AI secretary – and what it will take off your plate. The result and launch cost come from the AI assistant in Telegram, which already has your quiz answers.',
+    },
+    tech: ['JavaScript', 'Квиз', 'Telegram-бот', 'Gemini API'],
+    link: 'kviz/',
+    image: 'assets/img/cases/kviz-cover-sm.webp',
+  },
+  {
+    id: 18,
+    category: 'automation',
+    title: { ru: 'Дашборд собственника (демо)', en: 'Owner dashboard (demo)' },
+    description: {
+      ru: 'Деньги бизнеса на одном экране, на примере оптового склада бытовой химии: поступления, выплаты, остаток, движение денег по статьям и контрагентам. Дашборд сам предупреждает о кассовом разрыве и о покупателе, который стал платить меньше. Это демо на выдуманных данных: всё можно пощёлкать.',
+      en: 'A business’s money on one screen, shown on a wholesale household-chemicals warehouse: incoming, outgoing, balance, cash flow by category and counterparty. The dashboard warns about a cash gap and about a buyer who started paying less. This is a demo on made-up data: everything is clickable.',
+    },
+    tech: ['JavaScript', 'Графики', 'ДДС', 'GitHub Pages'],
+    link: 'demo/dashbord-opt/',
+    image: 'assets/img/cases/dashbord-opt-cover-sm.webp',
+  },
+  {
     id: 9,
     category: 'web',
     type: 'landing', // подпись типа; фильтр остаётся «Веб»
