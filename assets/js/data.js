@@ -282,6 +282,7 @@ const PRICE_GROUPS = [
   { topic: 'agent',        title: { ru: 'Боты и ИИ-агенты', en: 'Bots & AI agents' } },
   { topic: 'ready',        title: { ru: 'Готовые решения: услуги', en: 'Ready-made: services' } },
   { topic: 'automation',   title: { ru: 'Автоматизации', en: 'Automations' } },
+  { topic: 'dashboard',    title: { ru: 'Дашборды', en: 'Dashboards' } },
   { topic: 'webapp',       title: { ru: 'Приложения', en: 'Apps' } },
 ];
 
@@ -334,6 +335,19 @@ const PRICES = [
     name: { ru: 'Автоматические отчёты по продажам и рекламе', en: 'Automated sales and ads reports' }, term: { ru: '1–2 недели', en: '1–2 weeks' } },
   { topic: 'automation', price: 1200,
     name: { ru: 'Связка CRM + рассылка + уведомления', en: 'CRM + mailing + notifications workflow' }, term: { ru: '2 недели', en: '2 weeks' } },
+  /* Дашборды: цены утверждены Натальей 03.12.2026 (ориентир – канал t.me/vibeboarding: «от 50 тыс. ₽»). Демо в demo/dashbord-opt/ */
+  { topic: 'dashboard', price: 300,
+    name: { ru: 'Прототип дашборда на ваших данных: один экран, согласуем до работы; сумма засчитывается в заказ', en: 'Dashboard prototype on your data: one screen, agreed before the build; credited toward the order' }, term: { ru: '2–3 дня', en: '2–3 days' } },
+  { topic: 'dashboard', price: 1500,
+    name: { ru: 'Дашборд собственника: деньги из банковской выписки, ДДС, светофор, платёжный календарь на 13 недель, пороги тревоги, вход по паролю', en: 'Owner dashboard: money from bank statements, cash flow report, traffic light, 13-week payment calendar, alarm thresholds, password login' }, term: { ru: '2–3 недели', en: '2–3 weeks' } },
+  { topic: 'dashboard', price: 600,
+    name: { ru: 'Каждый следующий отдел: продажи, склад, маркетинг, бухгалтерия', en: 'Each additional department: sales, warehouse, marketing, accounting' }, term: { ru: '+1 неделя', en: '+1 week' } },
+  { topic: 'dashboard', price: 400,
+    name: { ru: 'Подключение нового источника данных: 1С, iiko, CRM, Google Таблицы', en: 'New data source: 1C, iiko, CRM, Google Sheets' }, term: { ru: '+2–3 дня', en: '+2–3 days' } },
+  { topic: 'dashboard', price: 600,
+    name: { ru: 'Сеть: каждая следующая точка (кафе, магазин, склад) со сравнением точек между собой', en: 'Chains: each additional location (café, shop, warehouse) with location-to-location comparison' }, term: { ru: 'за точку', en: 'per location' } },
+  { topic: 'dashboard', price: 150,
+    name: { ru: 'Поддержка дашборда', en: 'Dashboard support' }, term: { ru: 'в месяц', en: 'per month' } },
   { topic: 'webapp', price: 2350,
     name: { ru: 'Telegram Mini App: запись, каталог, бронирование', en: 'Telegram Mini App: booking, catalogue, reservations' }, term: { ru: '3–4 недели', en: '3–4 weeks' } },
   { topic: 'webapp', price: 2800,
