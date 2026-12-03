@@ -191,8 +191,8 @@ const PROJECTS = [
     category: 'automation',
     title: { ru: 'Дашборд собственника (демо)', en: 'Owner dashboard (demo)' },
     description: {
-      ru: 'Деньги бизнеса на одном экране, на примере оптового склада бытовой химии: поступления, выплаты, остаток, движение денег по статьям и контрагентам. Дашборд сам предупреждает о кассовом разрыве и о покупателе, который стал платить меньше. Это демо на выдуманных данных: всё можно пощёлкать.',
-      en: 'A business’s money on one screen, shown on a wholesale household-chemicals warehouse: incoming, outgoing, balance, cash flow by category and counterparty. The dashboard warns about a cash gap and about a buyer who started paying less. This is a demo on made-up data: everything is clickable.',
+      ru: 'Деньги бизнеса на одном экране, на примере оптового склада бытовой химии: поступления, выплаты, остаток, движение денег по статьям и контрагентам. Светофор на первом экране, платёжный календарь на 13 недель с провалами остатка, пороги тревоги задаёте вы, у руководителя, бухгалтера, продаж и закупок свой вид. Ваши данные не уходят в нейросеть: она только пишет программу, которая работает у вас. Это демо на выдуманных данных: всё можно пощёлкать.',
+      en: 'A business’s money on one screen, shown on a wholesale household-chemicals warehouse: incoming, outgoing, balance, cash flow by category and counterparty. A traffic light on the first screen, a 13-week payment calendar showing balance dips, alarm thresholds you set yourself, and separate views for the owner, accountant, sales and purchasing. Your data never goes to the AI: it only writes the program that runs on your side. This is a demo on made-up data: everything is clickable.',
     },
     tech: ['JavaScript', 'Графики', 'ДДС', 'GitHub Pages'],
     link: 'demo/dashbord-opt/',

@@ -55,3 +55,21 @@ export function ring(id, canvas, items) {
     },
   });
 }
+
+// Daily forecast balance with the minimum reserve as a dashed line.
+export function balanceLine(id, canvas, daily, reserve) {
+  const opts = baseOptions();
+  opts.plugins.legend.labels.boxHeight = 2;
+  return mount(id, canvas, {
+    type: 'line',
+    data: {
+      labels: daily.map((d) => `${d.date.slice(8)}.${d.date.slice(5, 7)}`),
+      datasets: [
+        { label: 'Прогноз остатка', data: daily.map((d) => d.balance), borderColor: cssVar('--in'), pointRadius: 0, borderWidth: 2,
+          segment: { borderColor: (c) => (c.p1.parsed.y < 0 ? cssVar('--warn') : undefined) } },
+        { label: 'Неснижаемый остаток', data: daily.map(() => reserve), borderColor: cssVar('--muted'), borderDash: [6, 4], pointRadius: 0, borderWidth: 1.5 },
+      ],
+    },
+    options: opts,
+  });
+}
