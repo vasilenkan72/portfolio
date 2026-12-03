@@ -1,8 +1,8 @@
-// Платёжный календарь: одна строка вывода → график остатка → 13 недель светофором → неснижаемый остаток.
+// Платёжный календарь: одна строка вывода → столбики остатка по неделям → 13 недель светофором → неснижаемый остаток.
 import { cashCalendar, calendarSummary, defaultReserve } from '../cashcal.js';
 import { todayOf } from '../forecast.js';
 import { fmtNumber, fmtMoney, fmtDate, parseAmount } from '../format.js';
-import { balanceLine } from './charts.js';
+import { weekBars } from './charts.js';
 
 const DOT = { red: 'Разрыв', yellow: 'Ниже резерва', green: 'Норма' };
 
@@ -18,7 +18,8 @@ export function render(el, ctx) {
     <div class="verdict lvl-${lvl}"><span class="dot"></span><span class="grow">${calendarSummary(cal, fmtMoney)}</span></div>
     <p class="muted small">Прогноз от ${fmtDate(today)}: регулярные платежи (аренда, зарплата, налоги, лизинг, постоянные поставщики) повторяются помесячно,
       поступления взяты осторожно – 80% от среднего за 60 дней. Обновляется сам, когда вы загружаете новую выписку.</p>
-    <div class="card"><div class="chart-box"><canvas id="bal" aria-label="Прогноз остатка по дням"></canvas></div></div>
+    <div class="card"><div class="chart-box"><canvas id="bal" aria-label="Самый низкий остаток каждой недели"></canvas></div>
+      <p class="muted small">Каждый столбик – самый низкий остаток за неделю. Ниже нуля – денег не хватит.</p></div>
     <h2>По неделям</h2>
     <div class="table-wrap card">
       <table class="dds weeks">
@@ -38,7 +39,7 @@ export function render(el, ctx) {
       <p class="muted note small" hidden></p>
     </form>`;
 
-  balanceLine('bal', el.querySelector('#bal'), cal.daily, cal.reserve);
+  weekBars('bal', el.querySelector('#bal'), cal.weeks, cal.reserve);
 
   const form = el.querySelector('.reserve');
   form.addEventListener('submit', (e) => {

@@ -57,17 +57,21 @@ export function ring(id, canvas, items) {
 }
 
 // Daily forecast balance with the minimum reserve as a dashed line.
-export function balanceLine(id, canvas, daily, reserve) {
+// Payment calendar: one bar per week (lowest balance of the week, the value the traffic light uses), coloured like the traffic light, reserve as a dashed line.
+export function weekBars(id, canvas, weeks, reserve) {
+  const color = { green: cssVar('--in'), yellow: cssVar('--yellow'), red: cssVar('--warn') };
   const opts = baseOptions();
-  opts.plugins.legend.labels.boxHeight = 2;
+  opts.plugins.legend.labels.generateLabels = () => [
+    ['Норма', color.green], ['Ниже резерва', color.yellow], ['Разрыв', color.red], ['Неснижаемый остаток', cssVar('--muted')],
+  ].map(([text, c]) => ({ text, fillStyle: c, strokeStyle: c, fontColor: cssVar('--muted'), lineWidth: 0 }));
+  opts.plugins.legend.onClick = null;
   return mount(id, canvas, {
-    type: 'line',
+    type: 'bar',
     data: {
-      labels: daily.map((d) => `${d.date.slice(8)}.${d.date.slice(5, 7)}`),
+      labels: weeks.map((w) => `${w.from.slice(8)}.${w.from.slice(5, 7)}`),
       datasets: [
-        { label: 'Прогноз остатка', data: daily.map((d) => d.balance), borderColor: cssVar('--in'), pointRadius: 0, borderWidth: 2,
-          segment: { borderColor: (c) => (c.p1.parsed.y < 0 ? cssVar('--warn') : undefined) } },
-        { label: 'Неснижаемый остаток', data: daily.map(() => reserve), borderColor: cssVar('--muted'), borderDash: [6, 4], pointRadius: 0, borderWidth: 1.5 },
+        { label: 'Самый низкий остаток за неделю', data: weeks.map((w) => Math.round(w.min)), backgroundColor: weeks.map((w) => color[w.level]), borderRadius: 4 },
+        { type: 'line', label: 'Неснижаемый остаток', data: weeks.map(() => reserve), borderColor: cssVar('--muted'), borderDash: [6, 4], pointRadius: 0, borderWidth: 1.5 },
       ],
     },
     options: opts,
