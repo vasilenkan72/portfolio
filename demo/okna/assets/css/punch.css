@@ -1,10 +1,10 @@
 /* Contrast layer: dark blueprint hero, alternating section colors, stronger type */
-:root { --steel: #464D54; --deep: #171B1F; }
+:root { --steel: #43566A; --deep: #082647; }
 .eyebrow { font-weight: 600; }
 h2 { font-weight: 800; }
 .btn { border-width: 2px; }
-.btn-accent { box-shadow: 0 6px 18px rgba(226,83,31,.35); }
-.btn-accent:hover { background: #C9441A; border-color: #C9441A; }
+.btn-accent { box-shadow: 0 6px 18px rgba(0,88,168,.35); }
+.btn-accent:hover { background: #00468A; border-color: #00468A; }
 
 /* Blueprint pattern for dark blocks */
 .hero, .dark {
@@ -13,17 +13,18 @@ h2 { font-weight: 800; }
     linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px),
     linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px);
   background-size: 32px 32px;
-  color: #F1EEE8;
+  color: #F2F7FC;
 }
 .hero { padding: 56px 0 72px; }
-.hero .lead, .dark .lead { color: #B8B3AA; }
+.hero .lead, .dark .lead { color: #B3C7DC; }
 .hero .btn:not(.btn-accent) { border-color: rgba(255,255,255,.7); color: #fff; }
 .hero .btn:not(.btn-accent):hover { background: rgba(255,255,255,.08); }
 .hero .facts { background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.12); }
-.hero .facts div { background: #1E2328; }
+.hero .facts div { background: #0D3360; }
 .hero .facts b { color: #fff; }
-.hero .facts span { color: #A39E95; }
-.hero .eyebrow { color: #FF8A5C; }
+.hero .facts span { color: #9DB5CE; }
+.hero .eyebrow, .dark .eyebrow { color: #8CC8FF; }
+.hero h1 em { color: #5AB0FF; }
 .hero-photo { color: var(--ink); box-shadow: 0 30px 60px rgba(0,0,0,.45); border-top: 5px solid var(--accent); }
 
 /* Symptoms: colored icons, white cards on paper */
@@ -46,18 +47,18 @@ h2 { font-weight: 800; }
 
 /* Catalog */
 .cat-card { transition: transform .18s ease, box-shadow .18s ease; border-bottom: 3px solid transparent; }
-.cat-card:hover { transform: translateY(-3px); box-shadow: 0 14px 30px rgba(27,30,33,.12); border-bottom-color: var(--accent); }
-.cat-card .pic { background: #EAE6DE; height: 132px; }
+.cat-card:hover { transform: translateY(-3px); box-shadow: 0 14px 30px rgba(10,44,82,.14); border-bottom-color: var(--accent); }
+.cat-card .pic { background: #E6EEF6; height: 132px; }
 .stock { color: var(--accent); }
 .brand { border-color: var(--ink); }
 
 /* Orange band */
 .accent-band { background: var(--accent); color: #fff; }
-.accent-band .eyebrow { color: #FFE1D3; }
-.accent-band .lead { color: #FFE9DF; }
-.accent-band .mark-steps li { color: var(--ink); box-shadow: 0 10px 24px rgba(120,30,0,.25); }
+.accent-band .eyebrow { color: #CFE4FA; }
+.accent-band .lead { color: #E3EFFB; }
+.accent-band .mark-steps li { color: var(--ink); box-shadow: 0 10px 24px rgba(0,30,70,.25); }
 
 /* Buy & footer */
 .check li { font-weight: 500; }
-footer { background: var(--deep); color: #A39E95; border-top: 0; }
+footer { background: var(--deep); color: #9DB5CE; border-top: 0; }
 footer b { color: #fff; }
