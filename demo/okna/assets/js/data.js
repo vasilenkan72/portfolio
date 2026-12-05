@@ -68,3 +68,16 @@ window.SCHEME = [
   { id: 'microlift', x: 262, y: 300, name: 'Микролифт', art: 'PLS / MBU', text: 'Приподнимает тяжёлую створку при закрывании, чтобы она не провисала.' },
   { id: 'bothinge', x: 44, y: 362, name: 'Нижние петли', art: 'EL.K / FL.K', text: 'Петля на раму и петля на створку. Держат вес до 130 кг (усиленные).' }
 ];
+
+// Real parts from the shop. TEMPORARY: cut from one group photo (05.12), names to be confirmed by Marina,
+// replace with single-part photos later (assets/img/marina/).
+window.PARTS = [
+  { name: 'Петля на раму', img: 'm-petlya-rama.jpg', text: 'Нижняя петля, крепится к раме. Ось проходит через две втулки.' },
+  { name: 'Петля на створку', img: 'm-petlya-stv.jpg', text: 'Нижняя петля створки, ставится на два штифта.' },
+  { name: 'Ось петли', img: 'm-os.jpg', text: 'Стальная ось, соединяет петлю на раму и петлю на створку.' },
+  { name: 'Опора ножниц на раму', img: 'm-opora.jpg', text: 'Верхняя опора створки, с регулировкой винтом под шестигранник.' },
+  { name: 'Накладка на петлю рамы', img: 'm-nakl-rama.jpg', text: 'Белая декоративная накладка, закрывает нижнюю петлю.' },
+  { name: 'Колпачок на петлю створки', img: 'm-kolpachok.jpg', text: 'Небольшая накладка на втулку петли створки.' },
+  { name: 'Накладка на верхнюю опору', img: 'm-nakl-opora.jpg', text: 'Белая накладка, закрывает опору ножниц на раме.' },
+  { name: 'Заглушка оси', img: 'm-zaglushka.jpg', text: 'Колпачок на конец оси верхней опоры.' }
+];

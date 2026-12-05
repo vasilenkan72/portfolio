@@ -4,9 +4,9 @@
   const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
   const CATALOG = [
-    { name: 'Петли нижние', text: 'На раму и на створку, накладки белые и коричневые', img: 'hinge-frame.jpg', art: 'EL.K / FL.K' },
+    { name: 'Петли нижние', text: 'На раму и на створку, накладки белые и коричневые', img: 'marina/m-petlya-rama.jpg', art: 'EL.K / FL.K' },
     { name: 'Засовы и приводы', text: 'Подбираются по высоте створки, от 510 до 2400 мм', img: 'drive-gam.jpg', art: 'GAM / XPO' },
-    { name: 'Петли на створку', text: 'С регулировкой по высоте ±3 мм, заглушки и накладки', img: 'hinge-sash.jpg', art: 'FL.K' },
+    { name: 'Петли на створку', text: 'С регулировкой по высоте ±3 мм, заглушки и накладки', img: 'marina/m-petlya-stv.jpg', art: 'FL.K' },
     { name: 'Ручки оконные', img: 'handle.svg', text: 'Белые, коричневые, с ключом – для детской безопасности', art: 'ручки' },
     { name: 'Ножницы', img: 'scissors.svg', text: 'Для откидывания на проветривание, 400–1400 мм', art: 'NO / XNO' },
     { name: 'Угловые передачи', img: 'corner.svg', text: 'Основные, узкие, с пошаговым проветриванием', art: 'XU / XUU' },
@@ -103,6 +103,12 @@
     <div class="pic">${c.img ? `<img src="assets/img/${c.img}" alt="${esc(c.name)}" loading="lazy">` : '<span class="ph">фото скоро</span>'}</div>
     <h3>${esc(c.name)}</h3><p>${esc(c.text)}</p><span class="stock">● Узнать цену и наличие</span>
     <button class="btn btn-sm" data-add data-name="${esc(c.name)}" data-art="${esc(c.art)}">В список</button></article>`).join('');
+
+  // ---------- Real parts from the shop ----------
+  $('#partsGrid').innerHTML = PARTS.map((c) => `<article class="card cat-card">
+    <div class="pic"><img src="assets/img/marina/${c.img}" alt="${esc(c.name)}" loading="lazy"></div>
+    <h3>${esc(c.name)}</h3><p>${esc(c.text)}</p><span class="stock">● Узнать цену и наличие</span>
+    <button class="btn btn-sm" data-add data-name="${esc(c.name)}" data-art="">В список</button></article>`).join('');
 
   renderList();
 })();

@@ -55,6 +55,9 @@
 .cat-card .pic { height: 120px; background: var(--paper); border-radius: 10px; display: grid; place-items: center; overflow: hidden; }
 .cat-card .pic img { max-height: 110px; object-fit: contain; mix-blend-mode: multiply; padding: 6px; }
 .cat-card .pic .ph { font-family: var(--mono); color: var(--steel); font-size: 12px; }
+.parts-title { margin: 40px 0 0; font-size: 22px; }
+#partsGrid .pic { height: 210px; background: #fff; }
+#partsGrid .pic img { max-height: 200px; mix-blend-mode: normal; padding: 0; border-radius: 8px; }
 .cat-card p { color: var(--steel); font-size: 14px; flex: 1; }
 .stock { font-size: 12px; color: var(--ok); font-weight: 650; }
 .brands { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
