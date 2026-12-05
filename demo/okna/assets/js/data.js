@@ -36,24 +36,33 @@ window.SCISSORS = [
   { brand: 'UPT', name: 'Ножницы поворотно-откидные', art: 'XNO.1400-1', min: 1200, max: 1400 }
 ];
 
+// Line icons for the symptom finder (24x24, stroke = currentColor)
+const ICONS = {
+  handle: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="8.5" rx="2"/><path d="M12 8.5V21" stroke-width="3"/><path d="M5.5 11.5a7 7 0 0 0 1.8 6.2"/><path d="M5 17.5l2.3.2.3-2.3"/></svg>',
+  sag: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="1.5"/><path d="M6.5 6.5l11 1.3v10.7h-11z"/><path d="M12 10.5v5m-2-2l2 2 2-2"/></svg>',
+  tilt: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="2.5" width="17" height="19" rx="1.5"/><path d="M3.5 2.5L12 21.5l8.5-19" stroke-dasharray="2.4 2.4"/></svg>',
+  fall: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 2.5h19v19h-19z" opacity=".45"/><path d="M5.5 5.5l7.5-1.5 6 12.5-8 3.5z"/><circle cx="5.5" cy="5.5" r="1.3" fill="currentColor"/></svg>',
+  draft: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5h10.5a2.8 2.8 0 1 0-2.8-2.8"/><path d="M3 12.5h15a3 3 0 1 1-3 3"/><path d="M3 16.5h6.5"/></svg>',
+  door: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="1.5"/><rect x="8.8" y="4.8" width="6.4" height="8.4" rx="1"/><path d="M15.3 15.3v2.6" stroke-width="2.4"/></svg>',
+};
 // "What broke?" symptom finder
 window.SYMPTOMS = [
-  { id: 'handle', icon: '✋', title: 'Ручка болтается или не поворачивается',
+  { id: 'handle', icon: ICONS.handle, title: 'Ручка болтается или не поворачивается',
     part: 'Ручка или засов (привод)', fix: 'Если ручка болтается – чаще всего достаточно новой ручки. Если не поворачивается до конца – изношен засов внутри створки.',
     photo: ['Ручку целиком', 'Торец створки, где ходит металлическая планка', 'Высоту створки рулеткой'] },
-  { id: 'sag', icon: '↘', title: 'Створка провисла, задевает раму',
+  { id: 'sag', icon: ICONS.sag, title: 'Створка провисла, задевает раму',
     part: 'Нижняя петля створки и петля рамы', fix: 'Иногда помогает регулировка петли, но если петля сломана или треснула – нужна замена.',
     photo: ['Нижнюю петлю крупно', 'Маркировку на петле (буквы и цифры)', 'Окно целиком'] },
-  { id: 'tilt', icon: '⟲', title: 'Окно не откидывается на проветривание',
+  { id: 'tilt', icon: ICONS.tilt, title: 'Окно не откидывается на проветривание',
     part: 'Ножницы и угловая передача', fix: 'Ножницы стоят сверху створки. Нужна ширина створки, чтобы подобрать размер.',
     photo: ['Верхний угол створки в открытом положении', 'Ширину створки рулеткой'] },
-  { id: 'fall', icon: '⚠', title: 'Створка выпала, висит на одной петле',
+  { id: 'fall', icon: ICONS.fall, title: 'Створка выпала, висит на одной петле',
     part: 'Ножницы, верхняя петля, блокиратор', fix: 'Не пытайтесь закрывать с силой. Сфотографируйте и напишите – подскажем, что взять.',
     photo: ['Верхнюю часть створки', 'Обе петли', 'Окно целиком'] },
-  { id: 'draft', icon: '≋', title: 'Дует, окно плохо прижимается',
+  { id: 'draft', icon: ICONS.draft, title: 'Дует, окно плохо прижимается',
     part: 'Зацепы (запорные планки) и цапфы', fix: 'Часто это не поломка, а сезонная регулировка прижима. Если зацеп стёрт – меняем.',
     photo: ['Зацепы на раме', 'Цапфы (грибки) на торце створки'] },
-  { id: 'door', icon: '🚪', title: 'Балконная дверь не держится закрытой',
+  { id: 'door', icon: ICONS.door, title: 'Балконная дверь не держится закрытой',
     part: 'Балконная защёлка', fix: 'Защёлка ставится сверху или сбоку двери – удобно, когда выходите на балкон.',
     photo: ['Торец двери', 'Место на раме напротив'] }
 ];

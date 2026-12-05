@@ -22,7 +22,8 @@
 .sym-list { display: grid; gap: 10px; margin-top: 28px; }
 .sym-btn { text-align: left; background: var(--card); border: 1.5px solid var(--line); border-radius: var(--radius); padding: 16px; display: flex; gap: 14px; align-items: center; transition: border-color .15s; }
 .sym-btn:hover, .sym-btn[aria-pressed="true"] { border-color: var(--accent); }
-.sym-btn .ico { font-size: 22px; width: 40px; height: 40px; border-radius: 10px; background: var(--paper); display: grid; place-items: center; flex: none; }
+.sym-btn .ico svg { width: 28px; height: 28px; }
+.sym-btn .ico { font-size: 22px; width: 48px; height: 48px; border-radius: 10px; background: var(--paper); display: grid; place-items: center; flex: none; }
 .sym-out { margin-top: 16px; background: var(--deep); color: #E8F0F8; border-radius: var(--radius); padding: 22px; }
 .sym-out h3 { color: #fff; margin-bottom: 6px; }
 .sym-out .tag { display: inline-block; background: var(--accent); color: #fff; border-radius: 999px; padding: 3px 12px; font-size: 13px; margin-bottom: 12px; }
