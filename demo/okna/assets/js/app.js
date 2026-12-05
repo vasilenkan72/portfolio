@@ -60,7 +60,7 @@
     const copied = await copyText(text);
     const enc = encodeURIComponent(text);
     const isViber = where === 'viber';
-    const url = isViber ? `${SHOP.viber}&draft=${enc}` : `${SHOP.telegram}?text=${enc}`;
+    const url = isViber ? `${SHOP.viber}&draft=${enc}` : (SHOP.tgUser ? `https://t.me/${SHOP.tgUser}?text=${enc}` : SHOP.telegram);
     const app = isViber ? 'Viber' : 'Telegram';
     const box = $('#sendModal');
     box.innerHTML = `<div class="send-card" role="dialog" aria-modal="true" aria-labelledby="sendTitle">
