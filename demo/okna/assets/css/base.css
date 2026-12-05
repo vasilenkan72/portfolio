@@ -43,8 +43,9 @@ h3 { font-size: 19px; font-weight: 700; }
 .top { position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,.94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
 .top .wrap { display: flex; align-items: center; justify-content: space-between; height: 62px; gap: 12px; }
 .logo { font-weight: 800; text-decoration: none; display: flex; align-items: center; gap: 10px; }
-.logo-mark { width: 30px; height: 30px; border: 2.5px solid var(--ink); border-radius: 4px; position: relative; flex: none; }
-.logo-mark::after { content: ''; position: absolute; left: 50%; top: 9px; width: 4px; height: 12px; background: var(--accent); border-radius: 2px; transform: translateX(-50%); }
+.logo-mark { width: 36px; height: 36px; flex: none; }
+.logo-word { font-size: 21px; letter-spacing: .08em; line-height: 1.05; color: var(--deep); }
+.logo-word small { letter-spacing: .01em; margin-top: 2px; }
 .logo small { display: block; font-weight: 500; color: var(--steel); font-size: 12px; }
 .nav { display: none; gap: 22px; font-size: 15px; }
 .nav a { text-decoration: none; color: var(--steel); }
