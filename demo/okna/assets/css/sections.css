@@ -56,6 +56,12 @@
 .cat-card .pic { height: 120px; background: var(--paper); border-radius: 10px; display: grid; place-items: center; overflow: hidden; }
 .cat-card .pic img { max-height: 110px; object-fit: contain; mix-blend-mode: multiply; padding: 6px; }
 .cat-card .pic .ph { font-family: var(--mono); color: var(--steel); font-size: 12px; }
+.send-modal { position: fixed; inset: 0; z-index: 60; background: rgba(6,20,40,.6); display: grid; place-items: center; padding: 16px; }
+.send-modal[hidden] { display: none; }
+.send-card { background: #fff; border-radius: 18px; padding: 22px; max-width: 460px; width: 100%; max-height: 90vh; overflow: auto; box-shadow: 0 30px 60px rgba(0,0,0,.35); }
+.send-card h3 { color: var(--ok); margin-bottom: 12px; }
+.send-text { white-space: pre-wrap; font: 14px/1.45 var(--font); background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 12px; user-select: all; }
+.send-steps { margin: 14px 0 16px 20px; display: grid; gap: 6px; font-size: 15px; }
 .parts-title { margin: 40px 0 0; font-size: 22px; }
 #partsGrid .pic { height: 210px; background: #fff; }
 #partsGrid .pic img { max-height: 200px; mix-blend-mode: normal; padding: 0; border-radius: 8px; }

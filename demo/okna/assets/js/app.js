@@ -47,12 +47,33 @@
   });
   $('#closeList').addEventListener('click', () => $('#drawer').classList.remove('open'));
 
+  // Messengers do not let a site send a message for the user: we copy the text,
+  // pass it as a draft in the link (works in some app versions) and show how to paste it.
+  async function copyText(text) {
+    try { await navigator.clipboard.writeText(text); return true; } catch (e) {}
+    try { const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select(); const ok = document.execCommand('copy'); ta.remove(); return ok; } catch (e) { return false; }
+  }
   async function sendList(where) {
-    const lines = list.map((i) => `– ${i.name} ${i.art} × ${i.qty}`);
+    const lines = list.map((i) => `– ${[i.name, i.art].filter(Boolean).join(' ')} × ${i.qty}`);
     const note = $('#listNote').value.trim();
     const text = ['Здравствуйте! Хочу заказать:', ...lines, note && 'Комментарий: ' + note].filter(Boolean).join('\n');
-    try { await navigator.clipboard.writeText(text); toast('Текст скопирован – вставьте в чат'); } catch (e) { toast('Скопируйте список вручную'); }
-    setTimeout(() => { location.href = where === 'viber' ? SHOP.viber : SHOP.telegram; }, 600);
+    const copied = await copyText(text);
+    const enc = encodeURIComponent(text);
+    const isViber = where === 'viber';
+    const url = isViber ? `${SHOP.viber}&draft=${enc}` : `${SHOP.telegram}?text=${enc}`;
+    const app = isViber ? 'Viber' : 'Telegram';
+    const box = $('#sendModal');
+    box.innerHTML = `<div class="send-card" role="dialog" aria-modal="true" aria-labelledby="sendTitle">
+      <h3 id="sendTitle">${copied ? '✓ Текст заявки скопирован' : 'Скопируйте текст заявки'}</h3>
+      <pre class="send-text">${esc(text)}</pre>
+      <ol class="send-steps"><li>Нажмите «Открыть ${app}» – откроется чат с нами</li>
+      <li>Если поле сообщения пустое: <b>нажмите и удерживайте его → «Вставить»</b> (на компьютере Ctrl+V)</li>
+      <li>Нажмите «Отправить»</li></ol>
+      <div class="hero-cta"><a class="btn btn-accent" href="${url}">Открыть ${app}</a><button class="btn btn-sm" data-copy-again>Скопировать ещё раз</button><button class="btn btn-sm" data-close-send>Закрыть</button></div>
+    </div>`;
+    box.hidden = false;
+    box.querySelector('[data-copy-again]').onclick = async () => toast((await copyText(text)) ? 'Скопировано' : 'Выделите текст и скопируйте вручную');
+    box.querySelector('[data-close-send]').onclick = () => { box.hidden = true; };
   }
 
   // ---------- Symptom finder ----------
