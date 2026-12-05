@@ -1,6 +1,6 @@
 /* Hero */
 .hero { padding: 48px 0 56px; }
-.hero-grid { display: grid; gap: 36px; }
+.hero-grid { display: grid; gap: 40px; align-items: center; }
 .hero h1 em { font-style: normal; color: var(--accent); }
 .hero .lead { margin: 18px 0 26px; }
 .hero-cta { display: flex; flex-wrap: wrap; gap: 10px; }
