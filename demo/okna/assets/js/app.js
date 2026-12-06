@@ -34,18 +34,41 @@
     $$('[data-count]').forEach((el) => (el.textContent = n));
     const box = $('#listItems');
     if (!list.length) { box.innerHTML = '<p class="empty">Пока пусто. Добавляйте детали со схемы, подбора или каталога.</p>'; return; }
-    box.innerHTML = list.map((i, idx) => `<div class="list-item"><span>${esc(i.name)} <span class="mono">${esc(i.art)}</span> × ${i.qty}</span><button aria-label="Убрать" data-del="${idx}">×</button></div>`).join('');
+    box.innerHTML = list.map((i, idx) => `<div class="list-item"><span>${esc(i.name)} <span class="mono">${esc(i.art)}</span> × ${i.qty}</span><button aria-label="Убрать: ${esc(i.name)}" data-del="${idx}">×</button></div>`).join('');
   }
   document.addEventListener('click', (e) => {
     const add = e.target.closest('[data-add]');
     if (add) addItem(add.dataset.name, add.dataset.art);
     const del = e.target.closest('[data-del]');
     if (del) { list.splice(+del.dataset.del, 1); save(); renderList(); }
-    if (e.target.closest('[data-open-list]')) $('#drawer').classList.add('open');
+    const opener = e.target.closest('[data-open-list]');
+    if (opener) openDrawer(opener);
     const send = e.target.closest('[data-send]');
     if (send) sendList(send.dataset.send);
   });
-  $('#closeList').addEventListener('click', () => $('#drawer').classList.remove('open'));
+
+  // ---------- Drawer and modal: focus moves in, Esc closes, focus returns ----------
+  let drawerOpener = null;
+  let sendOpener = null;
+  function openDrawer(opener) { drawerOpener = opener; $('#drawer').classList.add('open'); $('#closeList').focus(); }
+  function closeDrawer() { $('#drawer').classList.remove('open'); if (drawerOpener) drawerOpener.focus(); }
+  function closeSend() { $('#sendModal').hidden = true; if (sendOpener) sendOpener.focus(); }
+  $('#closeList').addEventListener('click', closeDrawer);
+  document.addEventListener('keydown', (e) => {
+    const modal = $('#sendModal');
+    if (e.key === 'Escape') {
+      if (!modal.hidden) closeSend();
+      else if ($('#drawer').classList.contains('open')) closeDrawer();
+    }
+    if (e.key === 'Tab' && !modal.hidden) {
+      const items = $$('a, button', modal);
+      const edge = e.shiftKey ? items[0] : items[items.length - 1];
+      if (document.activeElement === edge || !modal.contains(document.activeElement)) {
+        e.preventDefault();
+        (e.shiftKey ? items[items.length - 1] : items[0]).focus();
+      }
+    }
+  });
 
   // Messengers do not let a site send a message for the user: we copy the text,
   // pass it as a draft in the link (works in some app versions) and show how to paste it.
@@ -56,6 +79,8 @@
   async function sendList(where) {
     const lines = list.map((i) => `– ${[i.name, i.art].filter(Boolean).join(' ')} × ${i.qty}`);
     const note = $('#listNote').value.trim();
+    if (!list.length && !note) { toast('Список пуст. Добавьте деталь или напишите, что нужно'); $('#listNote').focus(); return; }
+    sendOpener = $(`[data-send="${where}"]`);
     const text = ['Здравствуйте! Хочу заказать:', ...lines, note && 'Комментарий: ' + note].filter(Boolean).join('\n');
     const copied = await copyText(text);
     const enc = encodeURIComponent(text);
@@ -72,8 +97,9 @@
       <div class="hero-cta"><a class="btn btn-accent" href="${url}">Открыть ${app}</a><button class="btn btn-sm" data-copy-again>Скопировать ещё раз</button><button class="btn btn-sm" data-close-send>Закрыть</button></div>
     </div>`;
     box.hidden = false;
+    box.querySelector('a').focus();
     box.querySelector('[data-copy-again]').onclick = async () => toast((await copyText(text)) ? 'Скопировано' : 'Выделите текст и скопируйте вручную');
-    box.querySelector('[data-close-send]').onclick = () => { box.hidden = true; };
+    box.querySelector('[data-close-send]').onclick = closeSend;
   }
 
   // ---------- Symptom finder ----------
@@ -113,7 +139,7 @@
     const v = parseInt(input.value, 10);
     if (!v) { out.innerHTML = `<p class="empty">${hint}</p>`; return; }
     const m = data.filter((d) => v >= d.min && v <= d.max);
-    out.innerHTML = m.length ? m.map((d) => `<div class="res-row"><div><b>${esc(d.brand)}</b> ${esc(d.name)} <span class="mono">${esc(d.art)}</span><small>для ${d.min}–${d.max} мм · наличие уточняйте</small></div><button class="btn btn-sm" data-add data-name="${esc(d.brand + ' ' + d.name)}" data-art="${esc(d.art)}">+</button></div>`).join('')
+    out.innerHTML = m.length ? m.map((d) => `<div class="res-row"><div><b>${esc(d.brand)}</b> ${esc(d.name)} <span class="mono">${esc(d.art)}</span><small>для ${d.min}–${d.max} мм · наличие уточняйте</small></div><button class="btn btn-sm" aria-label="Добавить в список: ${esc(d.brand + ' ' + d.name + ' ' + d.art)}" data-add data-name="${esc(d.brand + ' ' + d.name)}" data-art="${esc(d.art)}">+</button></div>`).join('')
       : '<p class="empty">Нестандартный размер – пришлите фото и размеры, подберём вручную.</p>';
   }
   $('#h').addEventListener('input', (e) => pick(e.target, DRIVES, $('#hRes'), 'Введите высоту – подберём засов (привод)'));
@@ -126,10 +152,12 @@
     <button class="btn btn-sm" data-add data-name="${esc(c.name)}" data-art="${esc(c.art)}">В список</button></article>`).join('');
 
   // ---------- Real parts from the shop ----------
-  $('#partsGrid').innerHTML = PARTS.map((g) => `<h4 class="parts-group">${esc(g.group)}</h4><div class="parts-row">${g.items.map((c) => `<article class="card cat-card part-card">
+  // Groups are collapsed on phones (the catalog took 60% of the page) and open on wider screens.
+  const openGroups = window.matchMedia('(min-width: 700px)').matches ? ' open' : '';
+  $('#partsGrid').innerHTML = PARTS.map((g) => `<details class="parts-fold"${openGroups}><summary><h4 class="parts-group">${esc(g.group)} <span class="parts-n">${g.items.length}</span></h4></summary><div class="parts-row">${g.items.map((c) => `<article class="card cat-card part-card">
     <div class="pic"><img src="assets/img/marina/${c.img}" alt="${esc(c.name)}" loading="lazy"></div>
-    <h3>${esc(c.name)}</h3><p>${esc(c.text)}</p>
-    <button class="btn btn-sm" data-add data-name="${esc(c.name)}" data-art="">В список</button></article>`).join('')}</div>`).join('');
+    <h5>${esc(c.name)}</h5><p>${esc(c.text)}</p>
+    <button class="btn btn-sm" data-add data-name="${esc(c.name)}" data-art="">В список</button></article>`).join('')}</div></details>`).join('');
 
   renderList();
 })();

@@ -19,6 +19,22 @@
 <link rel="stylesheet" href="assets/css/base.css">
 <link rel="stylesheet" href="assets/css/sections.css">
 <link rel="stylesheet" href="assets/css/punch.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HardwareStore",
+  "name": "ИМИС",
+  "legalName": "ООО «ИМИС»",
+  "description": "Фурнитура для окон и дверей из ПВХ и алюминия",
+  "url": "https://vasilenkan72.github.io/portfolio/demo/okna/",
+  "image": "https://vasilenkan72.github.io/portfolio/demo/okna/assets/img/og.jpg",
+  "telephone": "+375293779075",
+  "taxID": "591007916",
+  "address": { "@type": "PostalAddress", "streetAddress": "ул. Карского, 31", "addressLocality": "Гродно", "postalCode": "230003", "addressCountry": "BY" },
+  "openingHoursSpecification": { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "09:00", "closes": "18:00" },
+  "hasMap": "https://yandex.by/maps/org/imis/119342067103/"
+}
+</script>
 </head>
 <body>
 <div class="demo-note"><b>Марина, это черновик вашего сайта</b> – фото уже ваши, проверьте названия деталей и пришлите цены</div>
@@ -198,10 +214,10 @@
 </nav>
 <button class="btn btn-accent list-fab" data-open-list>Список заказа <span class="count" data-count style="background:#fff;color:var(--accent);border-radius:999px;padding:0 7px">0</span></button>
 
-<aside class="drawer" id="drawer" aria-label="Список заказа">
+<aside class="drawer" id="drawer" role="dialog" aria-label="Список заказа">
   <div class="drawer-head"><h3>Список заказа</h3><button class="btn btn-sm" id="closeList">Закрыть</button></div>
   <div id="listItems"><p class="empty">Пока пусто. Добавляйте детали со схемы, подбора или каталога.</p></div>
-  <textarea id="listNote" placeholder="Свои артикулы, количество, комментарий…"></textarea>
+  <textarea id="listNote" aria-label="Комментарий к заказу" placeholder="Свои артикулы, количество, комментарий…"></textarea>
   <p class="empty" style="margin-bottom:10px">Нажмите – текст скопируется, вставьте его в чат.</p>
   <div class="hero-cta">
     <button class="btn btn-accent btn-sm" data-send="viber">Отправить в Viber</button>
@@ -209,7 +225,7 @@
   </div>
 </aside>
 <div class="send-modal" id="sendModal" hidden></div>
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status"></div>
 
 <script src="assets/js/data.js"></script>
 <script src="assets/js/app.js"></script>
