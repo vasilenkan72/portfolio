@@ -21,7 +21,7 @@
 <link rel="stylesheet" href="assets/css/punch.css">
 </head>
 <body>
-<div class="demo-note"><b>Марина, это черновик вашего сайта</b> – цены и фото заменим на ваши</div>
+<div class="demo-note"><b>Марина, это черновик вашего сайта</b> – фото уже ваши, проверьте названия деталей и пришлите цены</div>
 
 <header class="top">
   <div class="wrap">
@@ -41,24 +41,26 @@
       <h1>Фурнитура для окон и дверей</h1>
       <p class="lead">Петли, ручки и механизмы для изделий из ПВХ и алюминия. <b>Пришлите фото детали</b> – скажем, что подойдёт и есть ли в наличии.</p>
       <div class="hero-cta">
-        <a class="btn btn-accent" href="viber://chat?number=%2B375293779075">Отправить фото в Viber</a>
-        <a class="btn" href="https://t.me/+375293779075">Telegram</a>
+        <a class="btn" href="#catalog">Смотреть каталог</a>
+        <a class="btn" href="#size">Подбор по размеру</a>
       </div>
       <p class="hero-facts">15 лет в фурнитуре · Winkhaus, Fornax, UPT · безнал для организаций</p>
     </div>
-    <div class="hero-chat" aria-label="Пример: подбор детали по фото в мессенджере">
-      <div class="chat-glow" aria-hidden="true"></div>
-      <div class="chat">
-        <div class="chat-head">
-          <span class="chat-ava"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M19 15v34M45 15v34M45 15L19 49" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/></svg></span>
-          <div><b>ИМИС · подбор по фото</b><small>Viber · Telegram: +375 29 377-90-75</small></div>
-        </div>
-        <div class="chat-body">
-          <div class="bub me b1"><img src="assets/img/marina/m-petlya-stv.jpg" alt="Фото сломанной петли" width="255" height="315"><span>Сломалась вот эта. Есть такая?</span><time>10:12</time></div>
-          <div class="bub them b2">Это нижняя петля на створку. Есть в наличии, отложить для вас?<time>10:20</time></div>
-          <div class="bub me b3">Да, заеду после обеда 👍<time>10:21</time></div>
+    <div class="pick" id="photo">
+      <div class="pick-head">
+        <h2>Подбор детали по фото</h2>
+        <p>Не знаете название? Сфотографируйте деталь и отправьте нам.</p>
+      </div>
+      <div class="pick-demo" role="group" aria-label="Пример переписки: подбор детали по фото">
+        <img class="pick-photo b1" src="assets/img/marina/petlya-stv-kor.jpg" alt="Петля на створку" width="640" height="640">
+        <div class="pick-talk">
+          <div class="bub me b1">Здравствуйте! Сломалась такая петля. Есть у вас?</div>
+          <div class="bub them b2">Добрый день! Это петля на створку, такая есть. Отложить?</div>
+          <div class="bub me b3">Да, заеду сегодня до 18:00</div>
         </div>
       </div>
+      <a class="btn btn-photo" href="viber://chat?number=%2B375293779075"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5h3.2L9 5h6l1.8 2.5H20a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 20 19.5H4A1.5 1.5 0 0 1 2.5 18V9A1.5 1.5 0 0 1 4 7.5z"/><circle cx="12" cy="13" r="3.6"/></svg>Отправить фото в Viber</a>
+      <p class="pick-alt">или <a href="https://t.me/+375293779075">в Telegram</a> · +375 29 377-90-75</p>
     </div>
   </div>
 </section>
@@ -120,8 +122,8 @@
       <span class="brand">Fornax <small>Турция</small></span>
       <span class="brand">FUTURUSS (UPT) <small>Россия</small></span>
     </div>
-    <h3 class="parts-title">Детали в наличии – фото из нашего магазина</h3>
-    <div class="grid grid-2 grid-4" id="partsGrid"></div>
+    <h3 class="parts-title">Детали крупным планом – фото из нашего магазина</h3>
+    <div id="partsGrid"></div>
   </div>
 </section>
 
@@ -136,6 +138,10 @@
       <li><b>Сфотографируйте крупно</b> надпись и саму деталь. Если надписи нет – не страшно, по форме тоже определим.</li>
       <li><b>Отправьте нам</b> вместе с размером створки – ответим, что подойдёт.</li>
     </ol>
+    <div class="mark-photos">
+      <figure><img src="assets/img/marina/mark-winkhaus.jpg" alt="Клеймо Winkhaus на ответной планке" width="520" height="390" loading="lazy"><figcaption>Так выглядит клеймо Winkhaus</figcaption></figure>
+      <figure><img src="assets/img/marina/mark-fornax.jpg" alt="Клеймо Fornax на металлической планке" width="520" height="390" loading="lazy"><figcaption>А так – Fornax</figcaption></figure>
+    </div>
   </div>
 </section>
 
@@ -162,7 +168,7 @@
         <li>Оплата: наличные, банковская карта</li>
         <li>Безналичный расчёт для юрлиц</li>
         <li>Самовывоз – заранее соберём заказ</li>
-        <li>График работы: пн–пт 9:00–18:00, сб и вс – выходной</li>
+        <li>График работы: пн–пт 9:00–18:00 без перерыва, сб и вс – выходной</li>
       </ul>
       <div class="hero-cta" style="margin-top:22px">
         <a class="btn btn-dark" href="tel:+375293779075">Позвонить</a>

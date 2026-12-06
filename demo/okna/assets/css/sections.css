@@ -63,8 +63,19 @@
 .send-text { white-space: pre-wrap; font: 14px/1.45 var(--font); background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 12px; user-select: all; }
 .send-steps { margin: 14px 0 16px 20px; display: grid; gap: 6px; font-size: 15px; }
 .parts-title { margin: 40px 0 0; font-size: 22px; }
-#partsGrid .pic { height: 210px; background: #fff; }
-#partsGrid .pic img { max-height: 200px; mix-blend-mode: normal; padding: 0; border-radius: 8px; }
+.parts-group { margin: 26px 0 12px; font-size: 17px; color: var(--accent); }
+.parts-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.part-card { padding: 10px 10px 14px; }
+.part-card h3 { font-size: 15.5px; overflow-wrap: anywhere; }
+.cat-card.part-card .pic { height: auto; aspect-ratio: 3 / 4; }
+.cat-card .btn { justify-content: center; }
+#catalogGrid .pic { height: 230px; }
+.cat-card.part-card .pic img, .cat-card .pic.photo img { width: 100%; height: 100%; max-height: none; object-fit: cover; mix-blend-mode: normal; padding: 0; }
+@media (min-width: 700px) { .parts-row { grid-template-columns: repeat(4, 1fr); } }
+@media (min-width: 1000px) { .parts-row { grid-template-columns: repeat(5, 1fr); } }
+.mark-photos { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 16px; max-width: 640px; }
+.mark-photos img { width: 100%; height: auto; border-radius: var(--radius); }
+.mark-photos figcaption { margin-top: 8px; font-size: 14px; }
 .cat-card p { color: var(--steel); font-size: 14px; flex: 1; }
 .stock { font-size: 12px; color: var(--ok); font-weight: 650; }
 .brands { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
