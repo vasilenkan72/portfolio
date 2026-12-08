@@ -1,5 +1,5 @@
 // Demo data. Sizes/articles come from Winkhaus activPilot and UPT catalogs sent by the client.
-// Prices are not known yet -> price: null shows "Узнать цену".
+// Prices (BYN) come from Marina's handwritten list, 08.12.2026. Items without price -> ask in chat.
 window.SHOP = {
   phone: '+375293779075',
   phoneHuman: '+375 29 377-90-75',
@@ -23,7 +23,7 @@ window.DRIVES = [
   { brand: 'UPT', name: 'Привод поворотно-откидной', art: 'XPO.800-1', min: 590, max: 800 },
   { brand: 'UPT', name: 'Привод поворотно-откидной', art: 'XPO.1200-1', min: 800, max: 1200 },
   { brand: 'UPT', name: 'Привод поворотно-откидной', art: 'XPO.1300-1', min: 900, max: 1300 },
-  { brand: 'UPT', name: 'Привод поворотно-откидной', art: 'XPO.1450-1', min: 1050, max: 1450 },
+  { brand: 'UPT', name: 'Привод поворотно-откидной', art: 'XPO.1450-1', min: 1050, max: 1450, price: 11.40 },
   { brand: 'UPT', name: 'Привод поворотно-откидной', art: 'XPO.1600-2', min: 1200, max: 1600 },
   { brand: 'UPT', name: 'Привод поворотно-откидной', art: 'XPO.2000-2', min: 1600, max: 2000 },
   { brand: 'UPT', name: 'Привод поворотно-откидной', art: 'XPO.2400-4', min: 2000, max: 2400 }
@@ -31,9 +31,9 @@ window.DRIVES = [
 
 // Sash width -> scissor stay options
 window.SCISSORS = [
-  { brand: 'UPT', name: 'Ножницы поворотно-откидные', art: 'NO.600', min: 400, max: 600 },
+  { brand: 'UPT', name: 'Ножницы поворотно-откидные', art: 'NO.600', min: 400, max: 600, price: 7.00 },
   { brand: 'UPT', name: 'Ножницы поворотно-откидные', art: 'NO.700', min: 500, max: 700 },
-  { brand: 'UPT', name: 'Ножницы поворотно-откидные', art: 'XNO.800-1', min: 600, max: 800 },
+  { brand: 'UPT', name: 'Ножницы поворотно-откидные', art: 'XNO.800-1', min: 600, max: 800, price: 8.45 },
   { brand: 'UPT', name: 'Ножницы поворотно-откидные', art: 'XNO.1000-1', min: 800, max: 1000 },
   { brand: 'UPT', name: 'Ножницы поворотно-откидные', art: 'XNO.1200-1', min: 1000, max: 1200 },
   { brand: 'UPT', name: 'Ножницы поворотно-откидные', art: 'XNO.1400-1', min: 1200, max: 1400 }
@@ -81,12 +81,46 @@ window.SCHEME = [
   { id: 'bothinge', x: 44, y: 362, name: 'Нижние петли', art: 'EL.K / FL.K', text: 'Петля на раму и петля на створку. Держат вес до 130 кг (усиленные).' }
 ];
 
+// Price list, names as Marina wrote them. name + art match the calculator / photo cards where it is the same item.
+// Not published until she clarifies: item 4 of her list (cover, 1.25, one word is unreadable).
+window.PRICES_DATE = '08.12.2026';
+window.PRICES = [
+  { group: 'Ручки', items: [
+    { name: 'Ручка оконная белая Futuruss 37/45', price: 5.50 },
+    { name: 'Ручка оконная белая VICTORY 35/45', price: 6.18 },
+    { name: 'Ручка оконная белая с ключом VICTORY 35/45', price: 16.20 },
+    { name: 'Металлическая ручка-захват для балконных дверей, белая', price: 4.20 },
+    { name: 'Гарнитур балконный белый асимметричный', price: 15.00 }
+  ] },
+  { group: 'Петли и накладки', items: [
+    { name: 'Петля нижняя на раму Winkhaus proPilot', price: 4.26 },
+    { name: 'Петля нижняя на створку Winkhaus proPilot', price: 5.27 },
+    { name: 'Накладка на петлю нижняя белая, Winkhaus activPilot', price: 1.25 },
+    { name: 'Накладка на петлю верхняя белая, Winkhaus activPilot', price: 1.25 },
+    { name: 'Накладка на кронштейн верхняя белая, Winkhaus activPilot', price: 1.25 }
+  ] },
+  { group: 'Приводы, ножницы, угловые передачи', items: [
+    { name: 'UPT Привод поворотно-откидной', art: 'XPO.1450-1', size: '1050–1450 мм', price: 11.40 },
+    { name: 'UPT Ножницы поворотно-откидные', art: 'NO.600', size: '400–600 мм', price: 7.00 },
+    { name: 'UPT Ножницы поворотно-откидные', art: 'XNO.800-1', size: '600–800 мм', price: 8.45 },
+    { name: 'Угловая передача основная UPT', price: 3.40 },
+    { name: 'Угловая передача T1', size: '135 × 135 мм', price: 6.50 },
+    { name: 'Уголок E1 Winkhaus activPilot', price: 15.00 }
+  ] },
+  { group: 'Замки, зацепы, ограничители', items: [
+    { name: 'Модульный многозапорный дверной замок REZE 35/92', art: '', size: '1660–2160 мм, защёлка и ригель', price: 43.96 },
+    { name: 'Удлинитель REZE с цапфой', size: '250 мм', price: 6.50 },
+    { name: 'Зацеп нижний Winkhaus', price: 5.50 },
+    { name: 'Ограничитель фрамуги с защёлкой', price: 6.31 }
+  ] }
+];
+
 // Real parts, photos by Marina (06.12). Names checked against Winkhaus EL.K / FL.K sheets and the UPT poster
 // where possible, still to be confirmed by Marina.
 window.PARTS = [
   { group: 'Ручки', items: [
     { name: 'Ручка оконная', img: 'ruchka-klassika.jpg', text: 'Белая, изогнутая, с винтами.' },
-    { name: 'Ручка оконная с ключом', img: 'ruchka-kluch.jpg', text: 'Запирается на ключ, чтобы ребёнок не открыл окно. Два ключа в комплекте.' },
+    { name: 'Ручка оконная белая с ключом VICTORY 35/45', price: 16.20, img: 'ruchka-kluch.jpg', text: 'Запирается на ключ, чтобы ребёнок не открыл окно. Два ключа в комплекте.' },
     { name: 'Ручка оконная с выемками под пальцы', img: 'ruchka-palcy.jpg', text: 'Белая, с винтами в комплекте.' },
     { name: 'Ручка оконная широкая', img: 'ruchka-shir.jpg', text: 'Белая, прямая, с винтами в комплекте.' },
     { name: 'Ручка двусторонняя', img: 'ruchka-dvust.jpg', text: 'Для балконной двери: открывает изнутри и снаружи. Стяжные винты в комплекте.' }
@@ -108,12 +142,13 @@ window.PARTS = [
     { name: 'Накладка с широкой полкой', img: 'nakl-polka-sh.jpg', text: 'Белая. Подходит ли к вашей петле – подскажем по фото.' }
   ] },
   { group: 'Механизмы и замки', items: [
+    { name: 'Ножницы поворотно-откидные', img: 'nozhnicy.jpg', text: 'Держат створку на проветривании. Подбираются по ширине створки.' },
     { name: 'Привод (засов), вид 1', img: 'privod-1.jpg', text: 'Механизм под ручку внутри створки. Подбирается по высоте створки.' },
     { name: 'Привод (засов), вид 2', img: 'privod-2.jpg', text: 'Механизм под ручку внутри створки. Подбирается по высоте створки.' },
     { name: 'Угловая передача, вид 1', img: 'ugol-1.jpg', text: 'Передаёт движение ручки через угол створки.' },
     { name: 'Угловая передача, вид 2', img: 'ugol-2.jpg', text: 'С грибовидной цапфой.' },
     { name: 'Угловая передача, вид 3', img: 'ugol-3.jpg', text: 'С круглой цапфой.' },
-    { name: 'Дверной замок с защёлкой', img: 'zamok-dver.jpg', text: 'Для двери из ПВХ, под цилиндр с ключом.' },
+    { name: 'Модульный многозапорный дверной замок REZE 35/92', price: 43.96, img: 'zamok-dver.jpg', text: '1660–2160 мм, защёлка и ригель.' },
     { name: 'Ответная планка Winkhaus', img: 'planka-winkhaus.jpg', text: 'Ставится на раму, в неё входит цапфа. Маркировка P5.' }
   ] }
 ];

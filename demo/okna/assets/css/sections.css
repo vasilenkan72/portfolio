@@ -63,6 +63,13 @@
 .send-text { white-space: pre-wrap; font: 14px/1.45 var(--font); background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 12px; user-select: all; }
 .send-steps { margin: 14px 0 16px 20px; display: grid; gap: 6px; font-size: 15px; }
 .parts-title { margin: 40px 0 0; font-size: 22px; }
+.price { color: var(--deep); font-weight: 800; white-space: nowrap; }
+.price-note { color: var(--steel); font-size: 15px; margin: 6px 0 4px; max-width: 640px; }
+.price-rows { list-style: none; display: grid; gap: 8px; }
+.price-row { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 12px; background: var(--card); border-radius: 10px; padding: 10px 12px; }
+.price-name { font-size: 15px; line-height: 1.35; }
+.price-name small { display: block; color: var(--steel); font-size: 13px; }
+@media (min-width: 900px) { .price-rows { grid-template-columns: 1fr 1fr; } }
 .parts-fold { border-bottom: 1px solid var(--line); }
 .parts-fold[open] { padding-bottom: 20px; }
 .parts-fold summary { display: flex; align-items: center; justify-content: space-between; min-height: 56px; cursor: pointer; list-style: none; }

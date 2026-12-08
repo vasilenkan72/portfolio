@@ -3,12 +3,14 @@
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
+  const money = (n) => n.toFixed(2).replace('.', ',') + ' руб.';
+
   const CATALOG = [
     { name: 'Петли нижние', text: 'На раму и на створку, накладки белые и коричневые', img: 'marina/petlya-rama-niz.jpg', art: 'EL.K / FL.K' },
     { name: 'Засовы и приводы', text: 'Подбираются по высоте створки, от 510 до 2400 мм', img: 'marina/privod-2.jpg', art: 'GAM / XPO' },
     { name: 'Петли на створку', text: 'С регулировкой по высоте ±3 мм, заглушки и накладки', img: 'marina/petlya-stv-dlin.jpg', art: 'FL.K' },
     { name: 'Ручки оконные', img: 'marina/ruchka-kluch.jpg', text: 'Белые, коричневые, с ключом – для детской безопасности', art: 'ручки' },
-    { name: 'Ножницы', img: 'scissors.svg', text: 'Для откидывания на проветривание, 400–1400 мм', art: 'NO / XNO' },
+    { name: 'Ножницы', img: 'marina/nozhnicy.jpg', text: 'Для откидывания на проветривание, 400–1400 мм', art: 'NO / XNO' },
     { name: 'Угловые передачи', img: 'marina/ugol-2.jpg', text: 'Основные, узкие, с пошаговым проветриванием', art: 'XU / XUU' },
     { name: 'Зацепы и цапфы', img: 'marina/planka-winkhaus.jpg', text: 'Периметральные и откидные, под разные профили', art: 'Z / XZSP' },
     { name: 'Опции и дверная фурнитура', img: 'marina/ruchka-dvust.jpg', text: 'Микролифт, микровентиляция, балконная защёлка, ограничитель', art: 'PLS / BZ' }
@@ -23,10 +25,10 @@
     const t = $('#toast'); t.textContent = msg; t.classList.add('show');
     clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('show'), 2400);
   }
-  function addItem(name, art) {
+  function addItem(name, art, price) {
     const key = name + '|' + art;
     const found = list.find((i) => i.key === key);
-    if (found) found.qty++; else list.push({ key, name, art, qty: 1 });
+    if (found) { found.qty++; if (price) found.price = price; } else list.push({ key, name, art, price, qty: 1 });
     save(); renderList(); toast('Добавлено: ' + name);
   }
   function renderList() {
@@ -34,11 +36,11 @@
     $$('[data-count]').forEach((el) => (el.textContent = n));
     const box = $('#listItems');
     if (!list.length) { box.innerHTML = '<p class="empty">Пока пусто. Добавляйте детали со схемы, подбора или каталога.</p>'; return; }
-    box.innerHTML = list.map((i, idx) => `<div class="list-item"><span>${esc(i.name)} <span class="mono">${esc(i.art)}</span> × ${i.qty}</span><button aria-label="Убрать: ${esc(i.name)}" data-del="${idx}">×</button></div>`).join('');
+    box.innerHTML = list.map((i, idx) => `<div class="list-item"><span>${esc(i.name)} <span class="mono">${esc(i.art)}</span> × ${i.qty}${i.price ? ` · ${money(i.price)} за шт.` : ''}</span><button aria-label="Убрать: ${esc(i.name)}" data-del="${idx}">×</button></div>`).join('');
   }
   document.addEventListener('click', (e) => {
     const add = e.target.closest('[data-add]');
-    if (add) addItem(add.dataset.name, add.dataset.art);
+    if (add) addItem(add.dataset.name, add.dataset.art, parseFloat(add.dataset.price) || 0);
     const del = e.target.closest('[data-del]');
     if (del) { list.splice(+del.dataset.del, 1); save(); renderList(); }
     const opener = e.target.closest('[data-open-list]');
@@ -77,7 +79,7 @@
     try { const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select(); const ok = document.execCommand('copy'); ta.remove(); return ok; } catch (e) { return false; }
   }
   async function sendList(where) {
-    const lines = list.map((i) => `– ${[i.name, i.art].filter(Boolean).join(' ')} × ${i.qty}`);
+    const lines = list.map((i) => `– ${[i.name, i.art].filter(Boolean).join(' ')} × ${i.qty}${i.price ? ` (${money(i.price)} за шт.)` : ''}`);
     const note = $('#listNote').value.trim();
     if (!list.length && !note) { toast('Список пуст. Добавьте деталь или напишите, что нужно'); $('#listNote').focus(); return; }
     sendOpener = $(`[data-send="${where}"]`);
@@ -139,7 +141,7 @@
     const v = parseInt(input.value, 10);
     if (!v) { out.innerHTML = `<p class="empty">${hint}</p>`; return; }
     const m = data.filter((d) => v >= d.min && v <= d.max);
-    out.innerHTML = m.length ? m.map((d) => `<div class="res-row"><div><b>${esc(d.brand)}</b> ${esc(d.name)} <span class="mono">${esc(d.art)}</span><small>для ${d.min}–${d.max} мм · наличие уточняйте</small></div><button class="btn btn-sm" aria-label="Добавить в список: ${esc(d.brand + ' ' + d.name + ' ' + d.art)}" data-add data-name="${esc(d.brand + ' ' + d.name)}" data-art="${esc(d.art)}">+</button></div>`).join('')
+    out.innerHTML = m.length ? m.map((d) => `<div class="res-row"><div><b>${esc(d.brand)}</b> ${esc(d.name)} <span class="mono">${esc(d.art)}</span><small>для ${d.min}–${d.max} мм · ${d.price ? `<b class="price">${money(d.price)}</b> · ` : ''}наличие уточняйте</small></div><button class="btn btn-sm" aria-label="Добавить в список: ${esc(d.brand + ' ' + d.name + ' ' + d.art)}" data-add data-name="${esc(d.brand + ' ' + d.name)}" data-art="${esc(d.art)}" data-price="${d.price || ''}">+</button></div>`).join('')
       : '<p class="empty">Нестандартный размер – пришлите фото и размеры, подберём вручную.</p>';
   }
   $('#h').addEventListener('input', (e) => pick(e.target, DRIVES, $('#hRes'), 'Введите высоту – подберём засов (привод)'));
@@ -151,13 +153,20 @@
     <h3>${esc(c.name)}</h3><p>${esc(c.text)}</p><span class="stock">● Узнать цену и наличие</span>
     <button class="btn btn-sm" data-add data-name="${esc(c.name)}" data-art="${esc(c.art)}">В список</button></article>`).join('');
 
-  // ---------- Real parts from the shop ----------
   // Groups are collapsed on phones (the catalog took 60% of the page) and open on wider screens.
   const openGroups = window.matchMedia('(min-width: 700px)').matches ? ' open' : '';
+
+  // ---------- Price list ----------
+  $('#priceDate').textContent = PRICES_DATE;
+  $('#priceList').innerHTML = PRICES.map((g) => `<details class="parts-fold"${openGroups}><summary><h4 class="parts-group">${esc(g.group)} <span class="parts-n">${g.items.length}</span></h4></summary><ul class="price-rows">${g.items.map((c) => `<li class="price-row">
+    <span class="price-name">${esc(c.name)}${c.size ? `<small>${esc(c.size)}</small>` : ''}</span><b class="price">${money(c.price)}</b>
+    <button class="btn btn-sm" aria-label="Добавить в список: ${esc([c.name, c.size].filter(Boolean).join(', '))}" data-add data-name="${esc(c.name)}" data-art="${esc(c.art ?? c.size ?? '')}" data-price="${c.price}">+</button></li>`).join('')}</ul></details>`).join('');
+
+  // ---------- Real parts from the shop ----------
   $('#partsGrid').innerHTML = PARTS.map((g) => `<details class="parts-fold"${openGroups}><summary><h4 class="parts-group">${esc(g.group)} <span class="parts-n">${g.items.length}</span></h4></summary><div class="parts-row">${g.items.map((c) => `<article class="card cat-card part-card">
     <div class="pic"><img src="assets/img/marina/${c.img}" alt="${esc(c.name)}" loading="lazy"></div>
-    <h5>${esc(c.name)}</h5><p>${esc(c.text)}</p>
-    <button class="btn btn-sm" data-add data-name="${esc(c.name)}" data-art="">В список</button></article>`).join('')}</div></details>`).join('');
+    <h5>${esc(c.name)}</h5><p>${esc(c.text)}</p>${c.price ? `<b class="price">${money(c.price)}</b>` : ''}
+    <button class="btn btn-sm" data-add data-name="${esc(c.name)}" data-art="" data-price="${c.price || ''}">В список</button></article>`).join('')}</div></details>`).join('');
 
   renderList();
 })();
