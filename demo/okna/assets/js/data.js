@@ -82,7 +82,6 @@ window.SCHEME = [
 ];
 
 // Price list, names as Marina wrote them. name + art match the calculator / photo cards where it is the same item.
-// Not published until she clarifies: item 4 of her list (cover, 1.25, one word is unreadable).
 window.PRICES_DATE = '08.12.2026';
 window.PRICES = [
   { group: 'Ручки', items: [
@@ -95,7 +94,8 @@ window.PRICES = [
   { group: 'Петли и накладки', items: [
     { name: 'Петля нижняя на раму Winkhaus proPilot', price: 4.26 },
     { name: 'Петля нижняя на створку Winkhaus proPilot', price: 5.27 },
-    { name: 'Накладка на петлю нижняя белая, Winkhaus activPilot', price: 1.25 },
+    { name: 'Накладка на петлю рамы нижняя белая, Winkhaus activPilot', price: 1.25 },
+    { name: 'Накладка на петлю створки нижняя белая, Winkhaus activPilot', price: 1.25 },
     { name: 'Накладка на петлю верхняя белая, Winkhaus activPilot', price: 1.25 },
     { name: 'Накладка на кронштейн верхняя белая, Winkhaus activPilot', price: 1.25 }
   ] },
