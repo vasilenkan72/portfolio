@@ -83,14 +83,12 @@
 .part-card h5 { font-size: 15.5px; font-weight: 700; line-height: 1.15; letter-spacing: -0.02em; overflow-wrap: anywhere; }
 .cat-card.part-card .pic { height: auto; aspect-ratio: 3 / 4; }
 .cat-card .btn { justify-content: center; }
-#catalogGrid .pic { height: 230px; }
 @media (max-width: 699px) {
   #catalogGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   #catalogGrid .cat-card { padding: 10px 10px 14px; }
   #catalogGrid .cat-card h3 { font-size: 15.5px; overflow-wrap: anywhere; }
-  #catalogGrid .pic { height: 150px; }
 }
-.cat-card.part-card .pic img, .cat-card .pic.photo img { width: 100%; height: 100%; max-height: none; object-fit: cover; mix-blend-mode: normal; padding: 0; }
+.cat-card.part-card .pic img { width: 100%; height: 100%; max-height: none; object-fit: cover; mix-blend-mode: normal; padding: 0; }
 @media (min-width: 700px) { .parts-row { grid-template-columns: repeat(4, 1fr); } }
 @media (min-width: 1000px) { .parts-row { grid-template-columns: repeat(5, 1fr); } }
 .mark-photos { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 16px; max-width: 640px; }
