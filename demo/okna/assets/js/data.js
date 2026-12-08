@@ -4,10 +4,10 @@ window.SHOP = {
   phone: '+375293779075',
   phoneHuman: '+375 29 377-90-75',
   viber: 'viber://chat?number=%2B375293779075',
-  telegram: 'https://t.me/+375293779075',
+  telegram: 'https://t.me/IMIS_furnitura',
   // Marina's Telegram @username without @. Only username links can prefill the message text
   // (t.me/<username>?text=...); phone-number links open an empty chat.
-  tgUser: '',
+  tgUser: 'IMIS_furnitura',
   address: 'г. Гродно, ул. Карского, 31',
   map: 'https://yandex.by/maps/?text=%D0%93%D1%80%D0%BE%D0%B4%D0%BD%D0%BE%2C%20%D1%83%D0%BB.%20%D0%9A%D0%B0%D1%80%D1%81%D0%BA%D0%BE%D0%B3%D0%BE%2C%2031'
 };
