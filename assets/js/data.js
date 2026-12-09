@@ -299,6 +299,9 @@ const PRICES = [
     name: { ru: 'Лендинг с текстами и формой', en: 'Landing page with copy and form' }, term: { ru: '7–10 дней', en: '7–10 days' } },
   { topic: 'site', price: 150,
     name: { ru: 'Интерактивная визитка + публикация на хостинге', en: 'Interactive business card + hosting setup' }, term: { ru: '1–2 дня', en: '1–2 days' } },
+  /* Вход через карты, «сайт без сайта», цена утверждена Натальей 08.12.2026 */
+  { topic: 'site', price: 150,
+    name: { ru: 'Оформление Яндекс Карт за один адрес: описание, услуги с вашими ценами, фото, график и контакты, один круг правок', en: 'Yandex Maps listing setup, per location: description, services with your prices, photos, hours and contacts, one round of edits' }, term: { ru: '3 рабочих дня после материалов и доступа', en: '3 business days after materials and access' } },
   /* Первая ступень для компаний с сайтом, решение Натальи 28.11.2026 */
   { topic: 'site', price: 250,
     name: { ru: 'Доработка сайта по аудиту: мессенджеры, форма заявки, согласие на данные, правки по топ-3', en: 'Site fixes from an audit: messengers, lead form, data consent, top-3 fixes' }, term: { ru: '2–4 дня', en: '2–4 days' } },
